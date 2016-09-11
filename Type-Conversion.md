@@ -1,0 +1,6 @@
+Value types, nullable types and strings are all parsed and converted out of the box using the `TryParse` methods from the BCL.
+
+The default value will be applied when parsing numerics in the following circumstances:
+
+- If a value larger or smaller than the target type can contain is parsed - e.g. `double.MaxValue` being mapped to an int
+- If a mapping would cause a loss of precision - e.g. 123.456 being mapped to a long
