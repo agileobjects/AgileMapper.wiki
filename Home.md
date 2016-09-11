@@ -1,0 +1,40 @@
+AgileMapper is a zero-configuration, highly-configurable, portable object-object mapper with viewable execution plans. It performs deep clones, updates and merges, and can be used via a static or instance API.
+
+### Deep Cloning
+
+Deep-clone an object. Use:
+
+```C#
+var clonedCustomer = Mapper.Map(customerToBeCloned).ToANew<Customer>();
+// Or, if you prefer:
+var clonedCustomer = Mapper.Clone(customerToBeCloned);
+```
+
+### Updating
+
+Overwrite all property values on the target object with values from the source. Use:
+
+```C#
+Mapper.Map(customerViewModel).Over(customer);
+```
+
+### Merging
+
+Overwrite only unpopulated property values on the target object with values from the source. Use:
+
+```C#
+Mapper.Map(customerViewModel).OnTo(customer);
+```
+
+### View a Mapping Execution Plan
+
+View the execution plan to see how the mapper will map two types of objects; this also caches the mapping plan, so you can choose when to incur the cost of figuring it out. Use:
+
+```C#
+// For deep cloning:
+var mappingPlan = Mapper.GetPlanFor<Customer>().ToANew<CustomerViewModel>();
+// For updates:
+var mappingPlan = Mapper.GetPlanFor<Customer>().Over<CustomerViewModel>();
+// For merges:
+var mappingPlan = Mapper.GetPlanFor<Customer>().OnTo<CustomerViewModel>();
+```
