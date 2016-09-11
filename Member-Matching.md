@@ -1,21 +1,23 @@
 By default, source members will be matched to compatibly-typed target members by name. For example:
 
-    public class CustomerViewModel
-    {
-        public string Name { get; set; }
-        public string Id { get; set; }
-        public string AddressLine1 { get; set; }
-    }
+```C#
+public class CustomerViewModel
+{
+    public string Name { get; set; }
+    public string Id { get; set; }
+    public string AddressLine1 { get; set; }
+}
 
-    public class Customer
+public class Customer
+{
+    public string Name { get; set; }
+    public Guid CustomerId { get; set; }
+    public Address Address
     {
-        public string Name { get; set; }
-        public Guid CustomerId { get; set; }
-        public Address Address
-        {
-            public string Line1 { get; set; }
-        }
+        public string Line1 { get; set; }
     }
+}
+```
 
 When mapping a `CustomerViewModel` to a `Customer`:
 
