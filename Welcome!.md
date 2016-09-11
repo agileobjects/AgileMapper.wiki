@@ -8,7 +8,7 @@ AgileMapper is a zero-configuration, highly-configurable, portable object-object
 
 ### Deep Cloning
 
-Deep-clone an object. Use:
+Deep-clone an object using:
 
 ```C#
 var clonedCustomer = Mapper.Map(customerToBeCloned).ToANew<Customer>();
@@ -18,7 +18,7 @@ var clonedCustomer = Mapper.Clone(customerToBeCloned);
 
 ### Updating
 
-Overwrite all property values on the target object with values from the source. Use:
+Overwrite all property values on one object with values from another using:
 
 ```C#
 Mapper.Map(customerViewModel).Over(customer);
@@ -26,7 +26,7 @@ Mapper.Map(customerViewModel).Over(customer);
 
 ### Merging
 
-Overwrite only unpopulated property values on the target object with values from the source. Use:
+Overwrite only unpopulated property values on an object with values from another using:
 
 ```C#
 Mapper.Map(customerViewModel).OnTo(customer);
