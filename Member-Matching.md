@@ -17,7 +17,7 @@ By default, source members will be matched to compatibly-typed target members by
         }
     }
 
-In a mapping from a `CustomerViewModel` to a `Customer`:
+When mapping a `CustomerViewModel` to a `Customer`:
 
  - `CustomerViewModel.Name` will be mapped to `Customer.Name`
  - The `CustomerViewModel.Id` string will be [parsed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) and mapped to the `Customer.CustomerId` Guid
