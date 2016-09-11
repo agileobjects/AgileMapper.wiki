@@ -1,6 +1,6 @@
 AgileMapper is a zero-configuration, highly-configurable, portable object-object mapper with viewable execution plans. It performs deep clones, updates and merges, and can be used via a static or instance API.
 
-Available on [NuGet](https://www.nuget.org/packages/AgileObjects.AgileMapper)
+[![NuGet version](https://badge.fury.io/nu/AgileObjects.AgileMapper.svg)](https://badge.fury.io/nu/AgileObjects.AgileMapper)
 
 ### Deep Cloning
 
