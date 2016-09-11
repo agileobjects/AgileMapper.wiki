@@ -6,6 +6,8 @@ AgileMapper is a zero-configuration, highly-configurable, portable object-object
 
 [![NuGet version](https://badge.fury.io/nu/AgileObjects.AgileMapper.svg)](https://badge.fury.io/nu/AgileObjects.AgileMapper)
 
+## Basic Use
+
 ### Deep Cloning
 
 Deep-clone an object using:
