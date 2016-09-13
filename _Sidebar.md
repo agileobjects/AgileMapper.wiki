@@ -1,7 +1,8 @@
 - [Home](/agileobjects/AgileMapper/wiki)
-- [Member Matching](/agileobjects/AgileMapper/wiki/Member-Matching)
-- [Type Conversion](/agileobjects/AgileMapper/wiki/Type-Conversion)
+- [Member matching](/agileobjects/AgileMapper/wiki/Member-Matching)
+- [Type conversion](/agileobjects/AgileMapper/wiki/Type-Conversion)
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
 - Configuration
-    - [Source Values](/agileobjects/AgileMapper/wiki/Configuring-Source-Values)
-    - [Ignoring Target Members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
+    - [Source values](/agileobjects/AgileMapper/wiki/Configuring-Source-Values)
+    - [Ignoring target members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
+    - [Pairing derived types](/agileobjects/AgileMapper/wiki/Configuring-Derived-Types-Pairs)
