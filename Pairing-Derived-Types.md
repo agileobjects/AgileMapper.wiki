@@ -3,7 +3,7 @@ Pairs of derived types can be configured so particular target types are used for
 ```C#
 Mapper.WhenMapping
    .From<AnimalViewModel>() // Apply to AnimalViewModel mappings
-   .ToANew<Animal>()        // Apply to Animal creation mappings only
+   .ToANew<Animal>()        // Apply to Animal creation only
    .Map<DogViewModel>()     // If the source is an instance of DogViewModel
    .To<Dog>();              // Create an instance of Dog
 ```
@@ -34,7 +34,7 @@ var animals = Mapper.Map(animalViewModels).ToANew<List<Animal>>();
 ```C#
 Mapper.WhenMapping
    .From<AnimalViewModel>()             // Apply to AnimalViewModel mappings
-   .ToANew<Animal>()                    // Apply to Animal creation mappings only
+   .ToANew<Animal>()                    // Apply to Animal creation only
    .If((avm, a) => avm.Sound == "Woof") // If the animal woofs
    .MapTo<Dog>();                       // Create an instance of Dog
 ```
