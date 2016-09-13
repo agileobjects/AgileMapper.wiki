@@ -11,13 +11,13 @@ public class CustomerViewModel
 
 public class Customer
 {
-    public string Name { get; set; }
+    public string Name;
     public Guid CustomerId { get; set; }
     public Address Address
     {
         public string Line1 { get; set; }
     }
-    public DateTime Data { get; set; }
+    public void SetData(DateTime value)
 }
 ```
 
@@ -27,5 +27,5 @@ When mapping a `CustomerViewModel` to a `Customer`:
  - The `Customer.CustomerId` Guid will be populated using the [parsed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) `CustomerViewModel.Id` string
  - `Customer.Address` will be populated with a new `Address` instance if one does not already exist
  - `Customer.Address.Line1` will be populated using `CustomerViewModel.AddressLine1`
- - `Customer.Data` will be ignored, because `CustomerViewModel.Data` is a `byte[]`, which cannot be parsed to a `DateTime`
+ - `Customer.SetData(DateTime value)` will be ignored, because `CustomerViewModel.Data` is a `byte[]`, which cannot be parsed to a `DateTime`
 
