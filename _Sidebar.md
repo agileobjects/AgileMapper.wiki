@@ -2,3 +2,5 @@
 - [Member Matching](/agileobjects/AgileMapper/wiki/Member-Matching)
 - [Type Conversion](/agileobjects/AgileMapper/wiki/Type-Conversion)
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
+- Configuration
+    - [Source Values](/agileobjects/AgileMapper/wiki/Configuring-Source-Values)
