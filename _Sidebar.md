@@ -5,4 +5,4 @@
 - Configuration
     - [Source values](/agileobjects/AgileMapper/wiki/Configuring-Source-Values)
     - [Ignoring target members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
-    - [Pairing derived types](/agileobjects/AgileMapper/wiki/Configuring-Derived-Types-Pairs)
+    - [Pairing derived types](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types)
