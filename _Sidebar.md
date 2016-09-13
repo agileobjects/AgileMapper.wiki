@@ -4,3 +4,4 @@
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
 - Configuration
     - [Source Values](/agileobjects/AgileMapper/wiki/Configuring-Source-Values)
+    - [Ignoring Target Members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
