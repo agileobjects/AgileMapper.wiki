@@ -6,7 +6,7 @@ public class CustomerViewModel
     public string Name { get; set; }
     public string Id { get; set; }
     public string AddressLine1 { get; set; }
-    public byte[] Data { get; set;}
+    public byte[] Data { get; set; }
 }
 
 public class Customer
