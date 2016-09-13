@@ -26,7 +26,7 @@ Multiple fields can be ignored with a single configuration, and ignores can be m
 
 ```C#
 Mapper.WhenMapping
-    .From<OrderDto>()            // Optional; only ignore when mapping from OrderDto
+    .From<OrderDto>()            // Only ignore when mapping from OrderDto
     .Over<Order>()               // Apply the ignores to Order updates only
     .If((dto, o) => dto.Id == 0) // Apply the ignores if OrderDto.Id is 0
     .Ignore(
