@@ -17,7 +17,7 @@ public class Customer
     {
         public string Line1 { get; set; }
     }
-    public void SetData(DateTime value)
+    public void SetData(DateTime value) {}
 }
 ```
 
