@@ -1,1 +1,1 @@
-- [Home](/wiki)
+- [Home](/agileobjects/AgileMapper/wiki)
