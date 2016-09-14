@@ -1,6 +1,6 @@
 AgileMapper is a zero-configuration, highly-configurable, portable object-object mapper with viewable execution plans. It performs deep clones, id-aware updates and merges, and can be used via a static or instance API.
 
-[Available via NuGet](https://www.nuget.org/packages/AgileObjects.AgileMapper) and licensed with the [MIT licence](https://github.com/agileobjects/AgileMapper/blob/master/LICENCE.md), you can install it via the [package manager console](https://docs.nuget.org/consume/package-manager-console):
+[Available via NuGet](https://www.nuget.org/packages/AgileObjects.AgileMapper) and licensed with the [MIT licence](/agileobjects/AgileMapper/blob/master/LICENCE.md), you can install it via the [package manager console](https://docs.nuget.org/consume/package-manager-console):
 
     PM> Install-Package AgileObjects.AgileMapper
 
