@@ -20,3 +20,17 @@ Mapper.WhenMapping
         Number = i
     });
 ```
+
+Configure a custom factory to be conditionally executed using:
+
+```C#
+Mapper.WhenMapping
+    .From<CustomerViewModel>()
+    .To<Customer>()
+    .If((cvm, c) => vcm.Discount > 0)
+    .CreateInstancesUsing((pvm, c, i) => new Customer
+    {
+        HasDiscount = true,
+        Number = i
+    });
+```
