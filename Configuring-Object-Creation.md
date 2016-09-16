@@ -26,7 +26,7 @@ Configure a custom factory to be conditionally executed using:
 ```C#
 Mapper.WhenMapping
     .From<CustomerViewModel>()        // Apply to CustomerViewModel mappings
-    .To<Customer>()                   // Apply to Customer creation, updates and merges
+    .ToANew<Customer>()               // Apply to Customer creation
     .If((cvm, c) => cvm.Discount > 0) // Apply if CustomerView.Discount > 0
     .CreateInstancesUsing((pvm, c, i) => new Customer
     {
