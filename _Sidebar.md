@@ -3,7 +3,7 @@
 - [Type conversion](/agileobjects/AgileMapper/wiki/Type-Conversion)
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
 - Configuration
-    - [Source values](/agileobjects/AgileMapper/wiki/Configuring-Source-Values)
+    - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
     - [Ignoring target members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
     - [Object creation](/agileobjects/AgileMapper/wiki/Configuring-Object-Creation)
     - [Derived type pairs](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types)
