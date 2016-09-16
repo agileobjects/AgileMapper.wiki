@@ -2,6 +2,7 @@
 - [Member matching](/agileobjects/AgileMapper/wiki/Member-Matching)
 - [Type conversion](/agileobjects/AgileMapper/wiki/Type-Conversion)
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
+- [Object merging](/agileobjects/AgileMapper/wiki/Performing-Merges)
 - Configuration
     - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
     - [Constructor arguments](/agileobjects/AgileMapper/wiki/Configuring-Constructor-Arguments)
