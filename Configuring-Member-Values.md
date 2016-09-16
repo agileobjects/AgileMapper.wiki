@@ -1,4 +1,4 @@
-There are several ways of configuring a custom data source for a target property.
+There are several ways of configuring a custom data source for a target member.
 
 A source member:
 
