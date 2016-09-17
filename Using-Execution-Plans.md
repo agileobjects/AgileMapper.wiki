@@ -12,6 +12,12 @@ By default, executions plans are created and cached the first time two types of 
 
 ### Viewing execution plans
 
+Viewing an execution plan can help you:
+
+- See what will and won't be mapped
+- See how your configuration will be applied
+- Chase down any unexpected behaviour
+
 To view a plan, assign the result of the call to a variable and view it in the debugger:
 
 ```C#
@@ -21,9 +27,3 @@ var plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 Which in this case, looks like this:
 
 ![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
-
-Viewing a plan can help you:
-
-- See what will and won't be mapped
-- See how your configuration will be applied
-- Chase down any unexpected behaviour
