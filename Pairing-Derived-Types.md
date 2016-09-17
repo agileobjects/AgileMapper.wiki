@@ -11,9 +11,9 @@ Mapper.WhenMapping
 Type pairs are used when mapping complex types:
 
 ```C#
-AnimalViewModel dogViewModel = new DogViewModel();
-Animal dog = Mapper.Map(dogViewModel).ToANew<Animal>();
-// dog will be of type Dog
+AnimalViewModel viewModel = new DogViewModel();
+Animal animal = Mapper.Map(viewModel).ToANew<Animal>();
+// animal will be of type Dog
 ```
 
 ...or collections:
