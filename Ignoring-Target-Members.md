@@ -1,4 +1,4 @@
-Target members which have no matching, compatible source member are ignored by default, but you can also tell a mapper to ignore members which would usually be mapped. For example:
+Target members which have no matching, [compatible](/agileobjects/AgileMapper/wiki/Type-Conversion) source member are ignored by default, but you can also tell a mapper to ignore members which would usually be mapped. For example:
 
 ```C#
 public class OrderDto
