@@ -21,7 +21,7 @@ public class Customer
 }
 ```
 
-When mapping a `CustomerViewModel` to a `Customer`:
+When mapping `CustomerViewModel` to `Customer`:
 
  - `Customer.Name` will be populated using `CustomerViewModel.Name`
  - The `Customer.CustomerId` Guid will be populated using the [parsed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) `CustomerViewModel.Id` string
