@@ -2,7 +2,7 @@
 
 AgileMapper is a zero-configuration, highly-configurable, portable object-object mapper with [viewable execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans). It performs deep clones, id-aware updates and merges, and can be used via a static or instance API.
 
-A mapping function is created and cached the first time two types are mapped - no up-front configuration is necessary - but you can [cache up-front](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) if you like.
+Mapping functions are created and cached the first time two types are mapped - no up-front configuration is necessary. You can [cache up-front](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) if you want to, though.
 
 [Available via NuGet](https://www.nuget.org/packages/AgileObjects.AgileMapper) and licensed with the [MIT licence](/agileobjects/AgileMapper/blob/master/LICENCE.md), you can install it via the [package manager console](https://docs.nuget.org/consume/package-manager-console):
 
