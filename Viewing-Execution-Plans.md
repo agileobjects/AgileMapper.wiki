@@ -17,4 +17,4 @@ var plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 
 Which in this case, looks like this:
 
-![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_-458364736.gif)
+![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_-718034112.gif)
