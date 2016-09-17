@@ -1,5 +1,3 @@
-Mapping execution plans have two uses:
-
 ### Caching execution plans
 
 To cache an execution plan, use:
