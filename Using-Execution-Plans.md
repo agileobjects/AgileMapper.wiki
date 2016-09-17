@@ -1,6 +1,6 @@
 Mapping execution plans have two uses:
 
-### Caching mapping execution plans
+### Caching execution plans
 
 To cache an execution plan, use:
 
@@ -10,7 +10,7 @@ Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 
 By default, executions plans are created and cached the first time two types of objects are mapped - this is a [relatively] expensive operation, so if you'd like to choose when to incur the cost (on app start-up, for example), you can use a set of calls like the above to do so.
 
-### Viewing mapping execution plans
+### Viewing execution plans
 
 To view a plan, assign the result of the call to a variable and view it in the debugger:
 
