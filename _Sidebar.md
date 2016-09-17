@@ -4,7 +4,7 @@
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
 - [Object updating](/agileobjects/AgileMapper/wiki/Performing-Updates)
 - [Object merging](/agileobjects/AgileMapper/wiki/Performing-Merges)
-- [Execution plans](/agileobjects/AgileMapper/wiki/View-Execution-Plans)
+- [View execution plans](/agileobjects/AgileMapper/wiki/Viewing-Execution-Plans)
 - Configuration
     - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
     - [Constructor arguments](/agileobjects/AgileMapper/wiki/Configuring-Constructor-Arguments)
