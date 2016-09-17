@@ -21,7 +21,7 @@ Mapper.WhenMapping
     });
 ```
 
-Configure a custom factory to be conditionally executed using:
+Configure a conditional custom factory using:
 
 ```C#
 Mapper.WhenMapping
