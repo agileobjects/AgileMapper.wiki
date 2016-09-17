@@ -21,3 +21,9 @@ var plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 Which in this case, looks like this:
 
 ![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
+
+Viewing a plan can:
+
+- Help you figure out what will and won't be mapped by default
+- See how your configuration will be applied
+- Help you chase down any unexpected behaviour
