@@ -22,8 +22,8 @@ Which in this case, looks like this:
 
 ![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
 
-Viewing a plan can:
+Viewing a plan can help you:
 
-- Help you figure out what will and won't be mapped by default
+- See what will and won't be mapped
 - See how your configuration will be applied
-- Help you chase down any unexpected behaviour
+- Chase down any unexpected behaviour
