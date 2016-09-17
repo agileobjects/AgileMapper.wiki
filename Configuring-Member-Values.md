@@ -49,7 +49,7 @@ Any of these methods can be configured to be conditional:
 Mapper.WhenMapping
     .From<ProductDto>()                 // Apply to ProductDto mappings
     .ToANew<Product>()                  // Apply to Product creation only
-    .If((dto, p) => dto.CompanyId == 0) // Only apply if CompanyId is 0
+    .If((dto, p) => dto.CompanyId == 0) // Apply only if CompanyId is 0
     .Map("No-one")                      // Always the same value
     .To(p => p.CompanyName);            // p is the Product
 ```
