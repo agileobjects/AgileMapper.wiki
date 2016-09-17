@@ -1,3 +1,5 @@
+A mapper performs a mapping by executing a function, created from an [expression tree](https://msdn.microsoft.com/en-us/library/mt654263.aspx). The expression tree is the mapping execution plan.
+
 ### Caching execution plans
 
 To cache an execution plan, use:
