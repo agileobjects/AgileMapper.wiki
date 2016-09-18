@@ -1,6 +1,6 @@
 ## Overview
 
-AgileMapper is a zero-configuration, highly-configurable, portable object-object mapper with [viewable execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans). It performs deep clones, id-aware [updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and merges, and can be used via a static or instance API.
+AgileMapper is a zero-configuration, highly-configurable, portable object-object mapper with [viewable execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans). It performs deep clones, id-aware [updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges), and can be used via a static or instance API.
 
 Mapping functions are created and cached the first time two types are mapped - no up-front configuration is necessary. You can [cache up-front](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) if you want to, though.
 
@@ -38,7 +38,7 @@ Mapper.Map(customerViewModel).Over(customer);
 
 ### Merging
 
-Update an object's unpopulated members with values from another using:
+[Update](/agileobjects/AgileMapper/wiki/Performing-Merges) an object's unpopulated members with values from another using:
 
 ```C#
 Mapper.Map(customerViewModel).OnTo(customer);
