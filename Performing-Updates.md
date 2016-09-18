@@ -15,7 +15,7 @@ var source = new[]
 };
 var target = Collection<Customer>
 {
-    new Customer { CustomerId = 2, Name = "Zippy" },
+    new Customer { CustomerId = 2, Name = null },
     new Customer { CustomerId = 1, Name = "Bungle" }
 };
 Mapper.Map(source).Over(target);
