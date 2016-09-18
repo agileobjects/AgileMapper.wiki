@@ -4,7 +4,7 @@ Update an object's unpopulated members with values from another using:
 Mapper.Map(customerViewModel).OnTo(customer);
 ```
 
-When merging collections, objects are matched by id. For example:
+When merging collections, objects are matched by id ([configurable](/agileobjects/AgileMapper/wiki/Configuring-Object-Identifiers) if necessary). For example:
 
 ```C#
 var source = new Collection<CustomerViewModel>
