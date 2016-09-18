@@ -30,7 +30,7 @@ Mapper.WhenMapping
     .SwallowAllExceptions();
 ```
 
-...and to have a callback called for particular types, use:
+...and to have a callback called for a particular type, use:
 
 ```C#
 mapper.WhenMapping
