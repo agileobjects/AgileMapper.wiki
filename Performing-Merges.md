@@ -7,7 +7,7 @@ Mapper.Map(customerViewModel).OnTo(customer);
 When merging collections, objects are matched by id. For example:
 
 ```C#
-var source = new[]
+var source = new Collection<CustomerViewModel>
 {
     new CustomerViewModel { Id = 1,    Name = "Rod" },
     new CustomerViewModel { Id = 2,    Name = "Jane" },
