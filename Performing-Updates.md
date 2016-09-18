@@ -24,5 +24,5 @@ Mapper.Map(source).Over(target);
 In this case:
 
 * `source[0]` is matched to `target[1]`, so `target[1].Name` is updated to "Rod"
-* `source[1]` is matched to `target[0]`, so `target[0].Name` is updated to "Jane"
+* `source[1]` is matched to `target[0]`, so `target[0].Name` is set to "Jane"
 * `source[2]` has no match in the target collection, so a new `Customer` is added with `CustomerId` set to `null` and `Name` set to `Freddy`
