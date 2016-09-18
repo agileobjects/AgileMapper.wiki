@@ -30,7 +30,7 @@ var clonedCustomer = Mapper.Clone(customerToBeCloned);
 
 ### Updating
 
-Update an object's members with values from another using:
+[Update](/agileobjects/AgileMapper/wiki/Performing-Updates) an object's members with values from another using:
 
 ```C#
 Mapper.Map(customerViewModel).Over(customer);
