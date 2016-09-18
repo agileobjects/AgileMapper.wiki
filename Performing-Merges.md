@@ -13,7 +13,7 @@ var source = new[]
     new CustomerViewModel { Id = 2,    Name = "Jane" },
     new CustomerViewModel { Id = null, Name = "Freddy" }
 };
-var target = Collection<Customer>
+var target = List<Customer>
 {
     new Customer { CustomerId = 2, Name = null },
     new Customer { CustomerId = 1, Name = "Bungle" },
@@ -28,4 +28,4 @@ In this case:
 * `source[1]` is matched to `target[0]`, so `target[0].Name` is changed from `null` to 'Jane'
 * `source[2]` has no match in the target collection, so a new `Customer` is added with `CustomerId` set to `null` and `Name` set to 'Freddy'
 * `target[2]` (`CustomerId` = 3) has no match in the `source` collection, so it isn't changed
-* The original `Collection` instance is maintained and assigned to the `result` variable
+* The original `List<Customer>` instance is maintained and assigned to the `result` variable
