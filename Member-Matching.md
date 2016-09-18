@@ -1,4 +1,4 @@
-By default, source members will be matched to [compatibly-typed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) target members by name. Writable fields and properties and single-parameter methods prefixed with 'Set' are targeted by default. Members prefixed with 'Get' are matched without the prefix. Target members with no compatible source member are ignored. For example:
+By default, source members are matched to [compatibly-typed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) target members by name. Writable fields and properties and single-parameter methods prefixed with 'Set' are targeted by default. Members prefixed with 'Get' are matched without the prefix. Target members with no compatible source member are ignored. For example:
 
 ```C#
 public class CustomerViewModel
