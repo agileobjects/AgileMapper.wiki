@@ -1,11 +1,11 @@
-Objects are identified during collection updates and merges using members with the following names:
+Objects are identified during collection [updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges) using members with the following names:
 
 * `Id`
 * `<Type name>Id`
 * `Identifier`
 * `<Type name>Identifier`
 
-You can configure an object to be uniquely identified by a different member using:
+You can configure an object to be uniquely identified with a different member using:
 
 ```C#
 Mapper.WhenMapping
