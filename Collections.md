@@ -1,4 +1,4 @@
-The following collection types are supported out of the box:
+The following collection types are supported by default:
 
 - Arrays
 - `IEnumerable`
