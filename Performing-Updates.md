@@ -28,4 +28,4 @@ In this case:
 * `source[1]` is matched to `target[0]`, so `target[0].Name` is set to 'Jane'
 * `source[2]` has no match in the target collection, so a new `Customer` is added with `CustomerId` set to `null` and `Name` set to 'Freddy'
 * `target[2]` (`CustomerId` = 3) has no match in the `source` collection, so it is removed
-* The original `Collection` instance is maintained and assigned to the `result` variable
+* The original `Collection<Customer>` instance is maintained and assigned to the `result` variable
