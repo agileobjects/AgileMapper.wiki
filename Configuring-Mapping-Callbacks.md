@@ -10,3 +10,50 @@ mapper.WhenMapping
     .Call(ctx => Console.WriteLine(
         "Mapping customer " + ctx.Target.CustomerId));
 ```
+
+Before an instance of a specified type is created:
+
+```C#
+mapper.WhenMapping
+    .From<AddressDto>() // Apply to AddressDto mappings
+    .ToANew<Address>()  // Apply to Address creation
+    .Before
+    .CreatingTargetInstances
+    .Call((dto, a) => dto.Line1 = dto.HouseNum + " " + dto.Line1);
+```
+
+After an instance of a specified type is created:
+
+```C#
+mapper
+    .After
+    .CreatingInstancesOf<Address>()
+    .Call((o, a) => Console.WriteLine(
+        $"Created Address {a.AddressId} from {o.GetType()}"));
+```
+
+On either side of the mapping of a particular member:
+
+```C#
+mapper.WhenMapping
+    .From<Person>()   // Apply to Person mappings
+    .Over<PersonVm>() // Apply to PersonVm updates
+    .Before
+    .Mapping(pvm => pvm.Name)
+    .Call((p, pvm) => p.Name = p.Name ?? string.Empty)
+    .And
+    .After
+    .Mapping(pvm => pvm.Name)
+    .Call((p, pvm) => pvm.Name = p.Title + " " + pvm.Name);
+```
+
+At the end of any mapping, conditionally:
+
+```C#
+Mapper
+    .After
+    .MappingEnds
+    .If(ctx => Logger.IsEnabled())
+    .Call((s, t) => Logger.Log(
+        $"Mapped a {s.GetType()} to a {t.GetType()}"));
+```
