@@ -30,5 +30,8 @@ Mapper.WhenMapping
     .And                              // Not done configuring yet...
     .Map((dto, c) => dto.Name)        // Map CustomerDto.Name
     .ToCtor("customerName"));         // To Customer's 'customerName' argument
-    
 ```
+
+In this example the `string` `CustomerNum` is parsed and [converted](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) to the `Guid` `customerId` out of the box.
+
+If configuring constructor parameters is awkward (perhaps because there's a lot of them), you can also [configure an object factory](https://github.com/agileobjects/AgileMapper/wiki/Configuring-Object-Creation) for a particular object type.
