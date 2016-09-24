@@ -13,7 +13,7 @@ public class Product
 }
 ```
 
-To have the name prefixes 'str' and `dec` ignored when matching member names, use:
+To have the name prefixes `str` and `dec` ignored when matching member names, use:
 
 ```C#
 Mapper.WhenMapping
