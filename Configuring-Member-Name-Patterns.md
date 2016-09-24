@@ -1,1 +1,37 @@
-Member Name Patterns
+If a naming convention prevents normal [member matching](/agileobjects/AgileMapper/wiki/Member-Matching), you can configure naming patterns to use to match names up. For example:
+
+```C#
+public class ProductDto
+{
+    public string strName { get; set; }
+    public double decPrice { get; set; }
+}
+public class Product
+{
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+}
+```
+
+To have the name prefixes 'str' and `dec` ignored when matching member names, use:
+
+```C#
+Mapper.WhenMapping
+    .UseNamePrefixes("str", "dec"); 
+```
+
+You can also configure name suffixes:
+
+```C#
+Mapper.WhenMapping
+    .UseNameSuffix("Value"); // Match 'PriceValue' to 'Price'
+```
+
+...or a regex pattern:
+
+```C#
+Mapper.WhenMapping
+    .UseNamePattern("^_(.+)Value$"); // Match '_PriceValue' to 'Price'
+```
+
+Configured regex patterns must start with `^` and end with `$`, contain the capturing group `(.+)` to provide the part of a name to use for matching, and have a prefix and / or suffix.
