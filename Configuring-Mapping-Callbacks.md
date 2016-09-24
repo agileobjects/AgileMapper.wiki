@@ -7,5 +7,6 @@ mapper.WhenMapping
     .To<Customer>() // Apply to Customer creation, updates and merges
     .Before
     .MappingBegins
-    .Call(ctx => Console.WriteLine(customer " + ctx.Target.CustomerId));
+    .Call(ctx => Console.WriteLine(
+        "Mapping customer " + ctx.Target.CustomerId));
 ```
