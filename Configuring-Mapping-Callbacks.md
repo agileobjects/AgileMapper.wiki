@@ -1,4 +1,4 @@
-You can configure code to be executed at specific points in a mapping. For example:
+You can configure code to be executed at specific points in a mapping - conditionally if required. For example:
 
 Before mapping of a specified type begins:
 
@@ -47,7 +47,7 @@ mapper.WhenMapping
     .Call((p, pvm) => pvm.Name = p.Title + " " + pvm.Name);
 ```
 
-At the end of any mapping, conditionally:
+At the end of any mapping (conditionally):
 
 ```C#
 Mapper
