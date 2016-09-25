@@ -46,7 +46,7 @@ Mapper.Map(customerViewModel).OnTo(customer);
 
 ### View a Mapping Execution Plan
 
-View the [execution plan](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) to see how two object types will be mapped; this also caches the plan, so you can use it to choose when to incur that cost. Use:
+View an [execution plan](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) to see how two object types will be mapped; this also caches the plan, so you can use it to choose when to incur that cost. Use:
 
 ```C#
 // For object creation:
