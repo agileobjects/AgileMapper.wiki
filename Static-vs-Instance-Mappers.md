@@ -1,0 +1,60 @@
+AgileMapper provides the same API in both instance and static scope, so you can use whichever you prefer. The static API is a wrapper around a default instance-scoped mapper.
+
+### Static API
+
+Use the static API via static methods on the `Mapper` class, for example:
+
+```C#
+// Configuration - done once at start-up:
+Mapper.WhenMapping
+    .From<Order>()
+    .To<OrderDto>()
+    .Map(ctx => ctx.Source.OrderNumber)
+    .To(dto => dto.OrderNo);
+
+// Mapping - done whenever required:
+var orderDto = Mapper.Map(order).ToANew<OrderDto>();
+```
+
+Using the static API enables mapping in less flexible scenarios where you aren't using [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection).
+
+### Instance API
+
+Use the instance API via instance methods on an `[IMapper](/agileobjects/AgileMapper/blob/master/AgileMapper/IMapper.cs)` object, for example:
+
+```C#
+// Configuration - done once at start-up:
+var mapper = Mapper.CreateNew();
+mapper.WhenMapping
+    .From<Order>()
+    .To<OrderDto>()
+    .Map(ctx => ctx.Source.OrderNumber)
+    .To(dto => dto.OrderNo);
+
+// Mapping - done whenever required
+var orderDto = mapper.Map(order).ToANew<OrderDto>();
+```
+
+Using the instance API enables mapper injection via the `IMapper` interface, which emphasises object composition and means you can swap out a real mapper for a mock during testing if desired. It also enables use of mappers with different configurations in different scenarios, for example, using a StructureMap registry:
+
+```C#
+public class OrderMapperRegistry : Registry
+{
+    public OrderMapperRegistry()
+    {
+        var mapperOne = Mapper.CreateNew();
+        // Do mapperOne.WhenMapping configuration...
+
+        // Register mapperOne as the instance to pass to OrderOneController:
+        For<OrderOneController>().Use<OrderOneController>()
+            .Ctor<IMapper>().Is(mapperOne);
+
+        var mapperTwo = Mapper.CreateNew();
+        // Do mapperTwo.WhenMapping configuration...
+
+        // Register mapperOne as the instance to pass to OrderTwoController:
+        For<OrderTwoController>().Use<OrderTwoController>()
+            .Ctor<IMapper>().Is(mapperTwo);
+    }
+}
+```
