@@ -36,7 +36,5 @@ Mapper.WhenMapping
 Mapper.WhenMapping
     .To<Person>()
     .PassExceptionsTo(ctx =>
-    {
-        Logger.Log(new PersonException(ctx.Source.Id, ctx.Exception));
-    });
+        Debug.Log(new PersonException(ctx.Source.Id, ctx.Exception)));
 ```
