@@ -11,7 +11,7 @@ Alternatively, to have a mapper call a callback in the event of an exception use
 Mapper.WhenMapping
     .PassExceptionsTo(ctx =>
     {
-        Logger.Log(string.Format(
+        Debug.Print(string.Format(
             "Error mapping from {0} to {1}: {2}",
             ctx.Source,
             ctx.Target,
