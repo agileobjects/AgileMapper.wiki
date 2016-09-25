@@ -1,4 +1,4 @@
-A mapper performs a mapping by executing a function, created from an [expression tree](https://msdn.microsoft.com/en-us/library/mt654263.aspx). The expression tree is the mapping execution plan.
+Mappings are performed by creating an [expression tree](https://msdn.microsoft.com/en-us/library/mt654263.aspx), then compiling it to a function which is cached and executing. The cached function is the mapping execution plan.
 
 ### Caching execution plans
 
@@ -15,7 +15,7 @@ By default, executions plans are created and cached the first time two types of 
 Viewing an execution plan can help you:
 
 - See what will and won't be mapped
-- See how your configuration will be applied
+- See how your configuration is applied
 - Chase down any unexpected behaviour
 
 To view a plan, assign the result of the call to a variable and view it in the debugger:
@@ -24,6 +24,6 @@ To view a plan, assign the result of the call to a variable and view it in the d
 var plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 ```
 
-In this case, the plan looks like this:
+In this case, the plan looks like:
 
 ![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
