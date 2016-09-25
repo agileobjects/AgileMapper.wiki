@@ -6,7 +6,7 @@
 - [Object merging](/agileobjects/AgileMapper/wiki/Performing-Merges)
 - [Using execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans)
 - [Static vs Instance](/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers)
-- Configuration
+- [Configuration](/agileobjects/AgileMapper/wiki/Configuration)
     - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
     - [Constructor arguments](/agileobjects/AgileMapper/wiki/Configuring-Constructor-Arguments)
     - [Member name patterns](/agileobjects/AgileMapper/wiki/Configuring-Member-Name-Patterns)
