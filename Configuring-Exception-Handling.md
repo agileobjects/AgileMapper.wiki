@@ -33,7 +33,7 @@ Mapper.WhenMapping
 ...and to have a callback called for a particular type, use:
 
 ```C#
-mapper.WhenMapping
+Mapper.WhenMapping
     .To<Person>()
     .PassExceptionsTo(ctx =>
     {
