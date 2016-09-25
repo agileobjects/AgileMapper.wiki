@@ -53,7 +53,7 @@ At the end of any mapping (conditionally):
 Mapper
     .After
     .MappingEnds
-    .If(ctx => Logger.IsEnabled())
-    .Call((s, t) => Logger.Log(
+    .If(ctx => Debug.Listeners.Count > 0)
+    .Call((s, t) => Debug.Print(
         $"Mapped a {s.GetType()} to a {t.GetType()}"));
 ```
