@@ -24,6 +24,6 @@ To view a plan, assign the result of the call to a variable and view it in the d
 var plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 ```
 
-In this case, the plan looks like:
+This plan looks like this:
 
 ![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
