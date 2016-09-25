@@ -35,7 +35,7 @@ mapper.WhenMapping
 var orderDto = mapper.Map(order).ToANew<OrderDto>();
 ```
 
-Using the instance API enables mapper injection via the `IMapper` interface, which emphasises object composition and means you can swap out a real mapper for a mock during testing if desired. It also enables use of mappers with different configurations in different scenarios, for example, using a StructureMap registry:
+Using the instance API enables injection of a mapper via the `IMapper` interface, which emphasises object composition and means you can swap out a real mapper for a mock during testing if desired. It also enables use of mappers with different configurations in different scenarios, for example, using a StructureMap registry:
 
 ```C#
 public class OrderMapperRegistry : Registry
