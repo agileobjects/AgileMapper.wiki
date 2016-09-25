@@ -1,0 +1,3 @@
+Many aspects of mapping can be configured, but no up-front type registration is required - a mapping function is created and cached the first time to types are mapped.
+
+Configuration via the [static](/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers) API (`Mapper.WhenMapping`) configures a default, instance-scoped mapper behind the scenes. Configuration via the [instance]((/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers)) API (`mapper.WhenMapping`) configures that instance. The same API is available for both.
