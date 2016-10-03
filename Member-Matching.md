@@ -31,9 +31,10 @@ public class Customer
 
 When mapping `CustomerViewModel` to `Customer`:
 
- - `Customer.Name` will be populated using `CustomerViewModel.Name`
- - The `Customer.CustomerId` Guid will be populated using the [parsed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) `CustomerViewModel.Id` string
- - `Customer.Address` will be populated with a new `Address` instance if one does not already exist
- - `Customer.Address.Line1` will be populated using `CustomerViewModel.AddressLine1`
- - `Customer.SetData(DateTime value)` will be ignored, because `CustomerViewModel.Data` is a `byte[]`, which cannot be parsed to a `DateTime`
+ - `Customer.Name` is populated using `CustomerViewModel.Name`
+ - The `Customer.CustomerId` Guid is populated using the [parsed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) `CustomerViewModel.Id` string
+ - `Customer.Address` is populated with a new `Address` instance if one does not already exist
+ - `Customer.Address.Line1` is populated using `CustomerViewModel.AddressLine1`
+ - `Customer.SetData(DateTime value)` is ignored, because `CustomerViewModel.Data` is a `byte[]`, which cannot be parsed to a `DateTime`
 
+When mapping from `Customer` to `CustomerViewModel`, the matches are made in the opposite direction.
