@@ -3,6 +3,29 @@ For most cases, derived types are taken into account with no need for configurat
 For example, with the following classes:
 
 ```C#
+public class Person {}
+public class Customer : Person
+{
+    public float Discount { get; set; }
+}
+
+public class CustomerViewModel
+{
+    public double Discount { get; set; }
+}
+```
+
+...the derived `Customer` type is recognised and used, even though the source variable is of type `Person`:
+
+```C#
+var person = new Customer { Discount = 0.1f } as Person;
+var viewModel = Mapper.Map(person).ToANew<CustomerViewModel>();
+// viewModel.Discount is 0.1
+```
+
+Derived types are also paired up automatically - for example, with the following classes:
+
+```C#
 public class Animal {}
 public class Dog : Animal {}
 public class Cat : Animal {}
