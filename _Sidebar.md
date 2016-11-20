@@ -5,6 +5,7 @@
 - [Object updating](/agileobjects/AgileMapper/wiki/Performing-Updates)
 - [Object merging](/agileobjects/AgileMapper/wiki/Performing-Merges)
 - [Using execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans)
+- [Derived types](/agileobjects/AgileMapper/wiki/Derived-Types)
 - [Static vs Instance](/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers)
 - [Configuration](/agileobjects/AgileMapper/wiki/Configuration)
     - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
