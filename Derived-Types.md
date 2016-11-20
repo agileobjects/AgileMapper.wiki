@@ -1,4 +1,4 @@
-For most cases, derived types will be taken into account with no need for configuration.
+For most cases, derived types are taken into account with no need for configuration.
 
 For example, with the following classes:
 
@@ -12,7 +12,7 @@ public class DogDto : AnimalDto {}
 public class CatDto : AnimalDto {}
 ```
 
-The following mappings will be made:
+The following mappings are performed:
 
 ```C#
 var sourceAnimal = new Dog() as Animal;
