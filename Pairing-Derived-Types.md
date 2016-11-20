@@ -1,32 +1,34 @@
-Pairs of derived types can be configured so particular target types are used for particular source types. For example:
+Derived type pairing matches particular derived sources types to particular derived target types. Most of the time, [this is done automatically](/agileobjects/AgileMapper/wiki/Derived-Types), but if your derived types aren't consistently-named, or you want to make derived type mapping conditional, you can configure it.
+
+For example:
 
 ```C#
 Mapper.WhenMapping
    .From<AnimalViewModel>() // Apply to AnimalViewModel mappings
    .ToANew<Animal>()        // Apply to Animal creation only
-   .Map<DogViewModel>()     // If the source is an instance of DogViewModel
+   .Map<CanineViewModel>()  // If the source is a CanineViewModel instance
    .To<Dog>();              // Create an instance of Dog
 ```
 
 Type pairs are used when mapping complex types:
 
 ```C#
-AnimalViewModel animalViewModel = new DogViewModel();
-Animal animal = Mapper.Map(animalViewModel).ToANew<Animal>();
-// animal will be of type Dog
+var animalViewModel = new CanineViewModel() as AnimalViewModel;
+var animal = Mapper.Map(animalViewModel).ToANew<Animal>();
+// animal is of type Dog
 ```
 
-...or collections:
+...and collections:
 
 ```C#
 var animalViewModels = new[]
 {
     new AnimalViewModel(),
-    new DogViewModel()
+    new CanineViewModel()
 };
 var animals = Mapper.Map(animalViewModels).ToANew<List<Animal>>();
-// animals[0] will be of type Animal
-// animals[1] will be of type Dog
+// animals[0] is of type Animal
+// animals[1] is of type Dog
 ```
 
 ...and can be applied conditionally:
