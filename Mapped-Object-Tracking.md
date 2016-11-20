@@ -28,7 +28,7 @@ var result = Mapper.Map(children).ToANew<ChildDto[]>();
 
 ### Enabling Object Tracking
 
-You can switch object tracking like so:
+You can switch on object tracking like so:
 
 ```C#
 // Globally - track objects in mappings between all types:
