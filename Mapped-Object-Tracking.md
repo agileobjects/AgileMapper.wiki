@@ -1,6 +1,6 @@
 There are two circumstances in which you might want to keep track of objects mapped during a mapping:
 
-1. If you're mapping objects with circular references to each other, for example:
+cIf you're mapping objects with circular references to each other, for example:
 
 ```C#
 var child = new Child();
@@ -11,7 +11,7 @@ parent.Child = child;
 Mapper.Map(child).ToANew<Child>(); // StackOverflowException!
 ```
 
-2. If you want to maintain a 1-to-1 relationship between source and destination objects, for example:
+###If you want to maintain a 1-to-1 relationship between source and destination objects, for example:
 
 ```C#
 var child = new Child();
