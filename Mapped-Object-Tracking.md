@@ -1,6 +1,6 @@
 There are two circumstances in which you might want to keep track of objects mapped during a mapping:
 
-#### Circular Relationships
+### Circular Relationships
 
 If you're mapping objects with circular references to each other, for example:
 
@@ -13,7 +13,7 @@ parent.Child = child;
 Mapper.Map(child).ToANew<Child>(); // StackOverflowException!
 ```
 
-#### Identity Integrity
+### Identity Integrity
 
 If you want to maintain a 1-to-1 relationship between source and destination objects, for example:
 
@@ -26,7 +26,7 @@ var result = Mapper.Map(children).ToANew<ChildDto[]>();
 // result[0] and result[1] are the same ChildDto instance
 ```
 
-#### Enabling Object Tracking
+### Enabling Object Tracking
 
 You can switch object tracking like so:
 
