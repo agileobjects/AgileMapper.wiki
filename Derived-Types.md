@@ -25,4 +25,4 @@ var resultAnimals = Mapper.Map(sourceAnimals).ToANew<AnimalDto[]>();
 // resultAnimals[1] is of type DogDto
 ```
 
-In the second example above the `Dog` -> `DogDto` and `Cat` -> `CatDto` type *pairs* are setup by convention based on the naming of the original `Animal` -> `AnimalDto` pairing. [You can configure](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types) type pairs which don't follow a standard naming convention.
+In the second example above, the `Dog` -> `DogDto` and `Cat` -> `CatDto` types are paired by convention from the names of the original `Animal` -> `AnimalDto` pairing. [You can configure](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types) type pairs which don't follow a standard naming convention.
