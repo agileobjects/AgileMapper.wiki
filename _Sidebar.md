@@ -6,6 +6,7 @@
 - [Object merging](/agileobjects/AgileMapper/wiki/Performing-Merges)
 - [Using execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans)
 - [Derived types](/agileobjects/AgileMapper/wiki/Derived-Types)
+- [Object tracking](/agileobjects/AgileMapper/wiki/Mapped-Object-Tracking)
 - [Static vs Instance](/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers)
 - [Configuration](/agileobjects/AgileMapper/wiki/Configuration)
     - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
