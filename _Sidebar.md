@@ -2,6 +2,7 @@
 - [Member matching](/agileobjects/AgileMapper/wiki/Member-Matching)
 - [Type conversion](/agileobjects/AgileMapper/wiki/Type-Conversion)
 - [Collections](/agileobjects/AgileMapper/wiki/Collections)
+- [Enum mapping](/agileobjects/AgileMapper/wiki/Enum-Mapping)
 - [Object updating](/agileobjects/AgileMapper/wiki/Performing-Updates)
 - [Object merging](/agileobjects/AgileMapper/wiki/Performing-Merges)
 - [Using execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans)
