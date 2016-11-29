@@ -1,7 +1,7 @@
 Enums can be mapped from:
 
- - Other enums or strings, using case-insensitive enum member names
- - Any numeric value (int, long, decimal, etc.) using enum member values
+ - Other enums or strings, matched by enum member name case-insensitively
+ - Any numeric value (int, long, decimal, etc), matched by enum member value
 
 ### Enum Mapping Mismatches
 
