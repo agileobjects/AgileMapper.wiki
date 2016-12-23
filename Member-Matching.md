@@ -1,6 +1,6 @@
 By default:
 
-* Writable fields and properties, and single-parameter methods prefixed with 'Set' are targeted
+* Writable fields and properties, single-parameter methods prefixed with 'Set' and non-null, readonly complex type or enumerable members (except arrays) are targeted
 * Target members are matched to [compatibly-typed](/agileobjects/AgileMapper/wiki/Type-Conversion) source members by name
 * Source members prefixed with 'Get' are matched without the prefix
 * Members named `Id`, `<Type name>Id`, `Identifier` or `<Type name>Identifier` are matched
@@ -13,7 +13,8 @@ public class CustomerViewModel
 {
     public string Name { get; set; }
     public string Id { get; set; }
-    public string AddressLine1 { get; set; }
+    public string HomeAddressLine1 { get; set; }
+    public string WorkAddressLine1 { get; set; }
     public byte[] Data { get; set; }
 }
 
@@ -21,11 +22,14 @@ public class Customer
 {
     public string Name;
     public Guid CustomerId { get; set; }
-    public Address Address
-    {
-        public string Line1 { get; set; }
-    }
+    public Address HomeAddress { get; set; }
+    public Address WorkAddress { get; }
     public void SetData(DateTime value) {}
+}
+
+public class Address
+{
+    public string Line1 { get; set; }
 }
 ```
 
@@ -33,8 +37,10 @@ When mapping `CustomerViewModel` to `Customer`:
 
  - `Customer.Name` is populated using `CustomerViewModel.Name`
  - The `Customer.CustomerId` Guid is populated using the [parsed](https://github.com/agileobjects/AgileMapper/wiki/Type-Conversion) `CustomerViewModel.Id` string
- - `Customer.Address` is populated with a new `Address` instance if one does not already exist
- - `Customer.Address.Line1` is populated using `CustomerViewModel.AddressLine1`
+ - `Customer.HomeAddress` is populated with a new `Address` instance if one does not already exist
+ - `Customer.HomeAddress.Line1` is populated using `CustomerViewModel.HomeAddressLine1`
+ - `Customer.WorkAddress` is get-only, so is ignored if it's null
+ - `Customer.WorkAddress.Line1` is populated using `CustomerViewModel.WorkAddressLine1`
  - `Customer.SetData(DateTime value)` is ignored, because `CustomerViewModel.Data` is a `byte[]`, which cannot be parsed to a `DateTime`
 
 When mapping from `Customer` to `CustomerViewModel`, the matches are made in the opposite direction.
