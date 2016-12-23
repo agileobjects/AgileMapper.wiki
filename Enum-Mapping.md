@@ -22,6 +22,8 @@ enum PaymentTypeUk { Cash, Card, Cheque }
 //  - PaymentTypeUk.Cheque is matched by no PaymentTypeUs
 ```
 
+### Configuring Enum Pairs
+
 To have `PaymentTypeUs.Check` map to `PaymentTypeUk.Cheque`, use:
 
 ```C#
