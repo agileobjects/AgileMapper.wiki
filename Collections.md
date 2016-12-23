@@ -11,7 +11,7 @@ The following collection types are supported by default:
 
 Generic `List<T>` instances are created for interface-type members. If a member is already populated with something other than an array, the existing object will be reused.
 
-[Updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges) of object collections are performed in an id-aware manner.
+[Updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges) of collections of identifiable objects (i.e. Entities) are performed in an id-aware manner.
 
 ## Null Source Collections
 
