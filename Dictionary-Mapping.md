@@ -2,7 +2,7 @@ AgileMapper has extensive support for mapping from Dictionaries. Out of the box:
 
 * Only dictionaries with string keys are supported
 * Dictionary keys must match target member names exactly, ignoring case ([configurable](#configuring-keys))
-* Parent and child member names are matched to dictionary keys separated with a dot (configurable(#configuring-separators))
+* Parent and child member names are matched to dictionary keys separated with a dot ([configurable](#configuring-separators))
 * Enumerable elements are matched to dictionary keys by their index inside square brackets (configurable)
 * Dictionaries can contain all or a mixture of value type values, collections and complex types - anything with a matching key is used
 * Target members with no matching key in the dictionary are ignored
