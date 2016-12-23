@@ -86,7 +86,8 @@ If the parts of nested member names in your source dictionary keys aren't separa
 var source = new Dictionary<string, string>
 {
     ["Name"] = "Steve",
-    ["Addresses[0]-HouseNumber"] = "123"
+    ["Addresses[0]-HouseNumber"] = "123",
+    ["Addresses[0]-StreetName"] = "Dictionary Street"
 };
 ```
 
