@@ -29,4 +29,4 @@ Mapper.WhenMapping
     PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque);
 ```
 
-...which will also remove the enum mapping mismatch warning from the mapping plan.
+This will also remove the enum mapping mismatch warning from the mapping plan.
