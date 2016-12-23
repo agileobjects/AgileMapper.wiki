@@ -2,7 +2,7 @@ AgileMapper has extensive support for mapping from Dictionaries. Out of the box:
 
 * Only dictionaries with string keys are supported
 * Dictionary keys must match target member names exactly, ignoring case ([configurable](#configuring-keys))
-* Parent and child member names are matched to dictionary keys separated with a dot (configurable)
+* Parent and child member names are matched to dictionary keys separated with a dot (configurable(#configuring-separators))
 * Enumerable elements are matched to dictionary keys by their index inside square brackets (configurable)
 * Dictionaries can contain all or a mixture of value type values, collections and complex types - anything with a matching key is used
 * Target members with no matching key in the dictionary are ignored
@@ -79,3 +79,35 @@ Mapper.WhenMapping
 ```
 
 ## Configuring Separators
+
+If the parts of nested member names in your source dictionary keys aren't separated with dots (or aren't separated at all), you can configure the separator to use instead. For example, this source dictionary:
+
+```C#
+var source = new Dictionary<string, string>
+{
+    ["Name"] = "Steve",
+    ["Addresses[0]-HouseNumber"] = "123"
+};
+```
+
+...can be configured to map to a `ContactDetails` object like so:
+
+```C#
+Mapper.WhenMapping
+    .FromDictionaries
+    .To<ContactDetails>() // Optional
+    .UseMemberNameSeparator("-");
+```
+
+If keys don't use a separator, you can configure dictionary mapping like so:
+
+```C#
+Mapper.WhenMapping
+    .FromDictionaries
+    .To<ContactDetails>() // Optional
+    .UseFlattenedMemberNames();
+
+// Now matches keys Addresses[0]HouseNumber, Addresses[0]StreetName, etc.
+```
+
+The `To<ContactDetails>()` lines in these examples are optional - excluding them sets dictionary mapping to all target types to use a '-' member name separator or no separator in keys respectively.
