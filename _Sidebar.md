@@ -14,6 +14,8 @@
     - [Member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values)
     - [Constructor arguments](/agileobjects/AgileMapper/wiki/Configuring-Constructor-Arguments)
     - [Member name patterns](/agileobjects/AgileMapper/wiki/Configuring-Member-Name-Patterns)
+    - [Enum pairs](/agileobjects/AgileMapper/wiki/Enum-Mapping#configuring-enum-pairs)
+    - [Dictionaries](/agileobjects/AgileMapper/wiki/Dictionary-Mapping#configuration)
     - [Ignoring members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
     - [Object identifiers](/agileobjects/AgileMapper/wiki/Configuring-Object-Identifiers)
     - [Object creation](/agileobjects/AgileMapper/wiki/Configuring-Object-Creation)
