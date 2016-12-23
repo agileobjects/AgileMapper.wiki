@@ -3,7 +3,7 @@ AgileMapper has extensive support for mapping from Dictionaries. Out of the box:
 * Only dictionaries with string keys are supported
 * Dictionary keys must match target member names exactly, ignoring case ([configurable](#configuring-keys))
 * Parent and child member names are matched to dictionary keys separated with a dot ([configurable](#configuring-separators))
-* Enumerable elements are matched to dictionary keys by their index inside square brackets (configurable)
+* Enumerable elements are matched to dictionary keys by their index inside square brackets ([configurable](#configuring-element-indexes))
 * Dictionaries can contain all or a mixture of value type values, collections and complex types - anything with a matching key is used
 * Target members with no matching key in the dictionary are ignored
 
@@ -91,7 +91,7 @@ var source = new Dictionary<string, string>
 };
 ```
 
-...can be configured to map to a `ContactDetails` object like so:
+...can be configured to map to `ContactDetails` like so:
 
 ```C#
 Mapper.WhenMapping
@@ -100,7 +100,7 @@ Mapper.WhenMapping
     .UseMemberNameSeparator("-");
 ```
 
-If keys don't use a separator, you can configure dictionary mapping like so:
+If your keys don't use a separator, you can configure dictionary mapping like so:
 
 ```C#
 Mapper.WhenMapping
@@ -111,4 +111,28 @@ Mapper.WhenMapping
 // Now matches keys Addresses[0]HouseNumber, Addresses[0]StreetName, etc.
 ```
 
-The `To<ContactDetails>()` lines in these examples are optional - excluding them sets dictionary mapping to all target types to use a '-' member name separator or no separator in keys respectively.
+The `To<ContactDetails>()` lines in these examples are optional - excluding them sets dictionary mapping to all target types to use a '-' separator or no separator respectively.
+
+### Configuring Element Indexes
+
+If your keys don't have enumerable member element indexes formatted as '[i]', you can configure the pattern to use instead. For example, this source dictionary:
+
+```C#
+var source = new Dictionary<string, string>
+{
+    ["Name"] = "Steve",
+    ["PhoneNumbers0"] = "01234 567890",
+    ["PhoneNumbers1"] = "07890 654321"
+};
+```
+
+...can be configured to map to `ContactDetails` like so:
+
+```C#
+Mapper.WhenMapping
+    .FromDictionaries
+    .To<ContactDetails>()
+    .UseElementKeyPattern("i");
+```
+
+An element key pattern must contain a single 'i' character as an enumerable index placeholder. Anything - or as in this example, nothing - can be placed before or after the i and will be inserted into enumerable element value dictionary keys.
