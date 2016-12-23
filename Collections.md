@@ -8,7 +8,7 @@ The following collection types are supported by default:
 - `Collection<T>`
 - `IList<T>`
 - `List<T>`
-- `[Dictionary<string, T>](/agileobjects/AgileMapper/wiki/Dictionary-Mapping)`
+- [`Dictionary<string, T>`](/agileobjects/AgileMapper/wiki/Dictionary-Mapping)
 
 Generic `List<T>` instances are created for interface-type members. If a member is already populated with something other than an array, the existing object will be reused.
 
