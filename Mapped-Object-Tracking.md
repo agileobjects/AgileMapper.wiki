@@ -23,7 +23,7 @@ var child = new Child();
 var children = new[] { child, child };
 
 var result = Mapper.Map(children).ToANew<ChildDto[]>();
-// result[0] and result[1] are the same ChildDto instance
+// result[0] and result[1] are different ChildDto instances
 ```
 
 ### Enabling Object Tracking
