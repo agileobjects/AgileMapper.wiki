@@ -80,7 +80,7 @@ Mapper.WhenMapping
 
 ## Configuring Separators
 
-If the parts of nested member names in your source dictionary keys aren't separated with dots (or aren't separated at all), you can configure the separator to use instead. For example, this source dictionary:
+If the parts of nested member names in your source dictionary keys aren't separated with dots (or aren't separated at all), you can configure what to use instead. For example, this source dictionary:
 
 ```C#
 var source = new Dictionary<string, string>
