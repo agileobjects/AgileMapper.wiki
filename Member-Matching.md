@@ -5,6 +5,7 @@ By default:
 * Source members prefixed with 'Get' are matched without the prefix
 * Members named `Id`, `<Type name>Id`, `Identifier` or `<Type name>Identifier` are matched
 * Target members with no compatible source member are ignored.
+* Target members with the same name as a constructor parameter are ignored (because I assume the constructor will populate them)
 
 For example:
 
