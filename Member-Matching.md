@@ -1,6 +1,6 @@
 By default:
 
-* Writable fields and properties, single-parameter methods prefixed with 'Set' and non-null, readonly complex type or enumerable members (except arrays) are targeted
+* Writable fields and properties, single-parameter methods prefixed with 'Set', constructor parameters and non-null, readonly complex type or enumerable members (except arrays) are targeted
 * Target members are matched to [compatibly-typed](/agileobjects/AgileMapper/wiki/Type-Conversion) source members by name
 * Source members prefixed with 'Get' are matched without the prefix
 * Members named `Id`, `<Type name>Id`, `Identifier` or `<Type name>Identifier` are matched
