@@ -17,9 +17,9 @@ enum PaymentTypeUk { Cash, Card, Cheque }
 ...will have the following warning in its mapping plan:
 
 ```C#
-// WARNING - enum mismatches mapping PaymentTypeUs to PaymentTypeUk:");
-//  - PaymentTypeUs.Check matches no PaymentTypeUk");
-//  - PaymentTypeUk.Cheque is matched by no PaymentTypeUs");
+// WARNING - enum mismatches mapping PaymentTypeUs to PaymentTypeUk:
+//  - PaymentTypeUs.Check matches no PaymentTypeUk
+//  - PaymentTypeUk.Cheque is matched by no PaymentTypeUs
 ```
 
 To have `PaymentTypeUs.Check` map to `PaymentTypeUk.Cheque`, use:
