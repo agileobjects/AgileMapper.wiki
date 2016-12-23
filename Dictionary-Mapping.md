@@ -78,7 +78,7 @@ Mapper.WhenMapping
     .To(cd => cd.PhoneNumbers); // ...to ContactDetails.PhoneNumbers
 ```
 
-## Configuring Separators
+### Configuring Separators
 
 If the parts of nested member names in your source dictionary keys aren't separated with dots (or aren't separated at all), you can configure what to use instead. For example, this source dictionary:
 
@@ -136,3 +136,56 @@ Mapper.WhenMapping
 ```
 
 An element key pattern must contain a single 'i' character as an enumerable index placeholder. Anything - or as in this example, nothing - can be placed before or after the i and will be inserted into enumerable element value dictionary keys.
+
+## Other Configuration
+
+All configurations which can be applied to non-dictionary sources can be applied to dictionaries. For example:
+
+### Conditional Derived Types
+
+A dictionary can be configured to map to various derived types based on a configured condition. For example, this source dictionary:
+
+```C#
+var source = new Dictionary<string, object>
+{
+    ["[0].Name"] = "Fido",
+    ["[0].Type"] = AnimalType.Dog, // enum value
+    ["[0].Sound"] = "Woof",
+    ["[0].ChasesSticks"] = true,
+    ["[1].Name"] = "Kitty",
+    ["[1].Type"] = AnimalType.Cat, // enum value
+    ["[1].Sound"] = "Meow",
+    ["[1].LovesCatnip"] = true
+};
+```
+
+Can be configured to map to an `Animal`, `Dog : Animal`, `Cat : Animal` hierarchy like so:
+
+```C#
+Mapper.WhenMapping
+    .FromDictionaries
+    .To<Animal>()
+    .If((d, a) => d["Type"] == AnimalType.Dog)
+    .MapTo<Dog>()
+    .And
+    .If((d, a) => d["Type"] == AnimalType.Cat)
+    .MapTo<Cat>();
+
+var animals = Mapper.Map(source).ToANew<List<Animal>>();
+// animals[0] is of type Dog
+// animals[1] is of type Cat
+```
+
+### Conditional Member Population... etc
+
+Custom conditions can be configured which must be satisfied for a member to be mapped. For example:
+
+```C#
+Mapper.WhenMapping
+    .FromDictionaries
+    .To<ContactDetails>()
+    .If((d, cd) => d["Name"] == "Steve")
+    .Ignore(cd => cd.PhoneNumbers);
+```
+
+Dictionary mapping configuration also supports custom and conditional [object creation](/agileobjects/AgileMapper/wiki/Configuring-Object-Creation), [mapping callbacks](/agileobjects/AgileMapper/wiki/Configuring-Mapping-Callbacks), [target member values](/agileobjects/AgileMapper/wiki/Configuring-Member-Values), etc.
