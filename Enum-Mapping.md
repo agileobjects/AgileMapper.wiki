@@ -1,6 +1,6 @@
 Enums can be mapped from:
 
- - Other enums or strings, matched by enum member name case-insensitively
+ - Other enums, strings or objects with a ToString() call, matched by enum member name case-insensitively
  - Any numeric value (int, long, decimal, etc), matched by enum member value
 
 ### Enum Mapping Mismatches
