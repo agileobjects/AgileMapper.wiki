@@ -52,6 +52,10 @@ The `contactDetails` variable has:
     * With `HouseNumber` set to '123' ([parsed](/agileobjects/AgileMapper/wiki/Type-Conversion) from the string)
     * With `StreetName` set to "Dictionary Street"
 
+## Configuration
+
+Dictionary mapping can be configured in various ways.
+
 ### Configuring Keys
 
 If your source dictionary keys don't match target member names, you can configure full keys or member name key parts to use instead. For example, this source dictionary:
