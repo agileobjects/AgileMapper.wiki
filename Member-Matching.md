@@ -41,6 +41,6 @@ When mapping `CustomerViewModel` to `Customer`:
  - `Customer.HomeAddress.Line1` is populated using `CustomerViewModel.HomeAddressLine1`
  - `Customer.WorkAddress` is get-only, so is ignored if it's null
  - `Customer.WorkAddress.Line1` is populated using `CustomerViewModel.WorkAddressLine1`
- - `Customer.SetData(DateTime value)` is ignored, because `CustomerViewModel.Data` is a `byte[]`, which cannot be parsed to a `DateTime`
+ - `Customer.SetData(DateTime value)` is ignored, because its match - `CustomerViewModel.Data` - is a `byte[]`, which cannot be parsed to a `DateTime`
 
 When mapping from `Customer` to `CustomerViewModel`, the matches are made in the opposite direction.
