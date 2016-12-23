@@ -1,4 +1,4 @@
-For most cases, derived types are taken into account with no need for configuration.
+For most cases, derived types are supported without configuration.
 
 For example, with the following classes:
 
@@ -9,17 +9,19 @@ public class Customer : Person
     public float Discount { get; set; }
 }
 
-public class CustomerViewModel
+public class PersonViewModel {}
+public class CustomerViewModel : PersonViewModel
 {
     public double Discount { get; set; }
 }
 ```
 
-...the derived `Customer` type is recognised and used, even though the source variable is of type `Person`:
+...the derived `Customer` type is recognised and mapped to a `CustomerViewModel`, even though the source variable is of type `Person` and the requested target type is `PersonViewModel`:
 
 ```C#
 var person = new Customer { Discount = 0.1f } as Person;
-var viewModel = Mapper.Map(person).ToANew<CustomerViewModel>();
+var viewModel = Mapper.Map(person).ToANew<PersonViewModel>();
+// viewModel is of type CustomerViewModel
 // viewModel.Discount is 0.1
 ```
 
@@ -48,4 +50,4 @@ var resultAnimals = Mapper.Map(sourceAnimals).ToANew<AnimalDto[]>();
 // resultAnimals[1] is of type DogDto
 ```
 
-In the second example above, the `Dog` -> `DogDto` and `Cat` -> `CatDto` types are paired by convention from the names of the original `Animal` -> `AnimalDto` pairing. [You can configure](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types) type pairs which don't follow a standard naming convention.
+In the second example above, the `Dog` -> `DogDto` and `Cat` -> `CatDto` types are paired by convention based on the names of the original `Animal` -> `AnimalDto` pairing. [You can configure](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types) type pairs which don't have a consistent naming convention.
