@@ -4,6 +4,8 @@ AgileMapper has extensive support for mapping from Dictionaries. By default:
 * Dictionary keys must match target member names exactly, ignoring case (configurable)
 * Parent and child member names are matched to dictionary keys separated with a dot (configurable)
 * Enumerable elements are matched to dictionary keys by their index inside square brackets (configurable)
+* Dictionaries can contain all or a mixture of value type values, collections and complex types - anything with a matching key is used
+* Target members with no matching key in the dictionary are ignored
 
 ## Default Behaviour
 
