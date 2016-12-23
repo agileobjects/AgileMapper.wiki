@@ -40,3 +40,5 @@ Mapper.WhenMapping
    .If((avm, a) => avm.Sound == "Woof") // If the animal woofs
    .MapTo<Dog>();                       // Create an instance of Dog
 ```
+
+Conditional derived type mappings can also be configured [for Dictionaries](/agileobjects/AgileMapper/wiki/Dictionary-Mapping#conditional-derived-types).
