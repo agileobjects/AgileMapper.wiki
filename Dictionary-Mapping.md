@@ -47,5 +47,5 @@ The `contactDetails` variable has:
     * "07890 654321" and
     * "01234 987654"
 * `Addresses` set to a new, 1-element `List<Address>` containing an `Address`:
-    * With `HouseNumber` set to '123' (parsed from the string)
+    * With `HouseNumber` set to '123' ([parsed](/agileobjects/AgileMapper/wiki/Type-Conversion) from the string)
     * With `StreetName` set to "Dictionary Street"
