@@ -5,7 +5,7 @@ Enums can be mapped from:
 
 ### Enum Mapping Mismatches
 
-[Mapping plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) will warn you of enum mapping mismatches when mapping from one enum type to another. For example, a mapping between the following enums:
+[Mapping plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) warn you of enum mapping mismatches when mapping from one enum type to another. For example, a mapping between the following enums:
 
 ```C#
 // Source enum:
@@ -14,7 +14,7 @@ enum PaymentTypeUs { Cash, Card, Check }
 enum PaymentTypeUk { Cash, Card, Cheque }
 ```
 
-...will have the following warning in its mapping plan:
+...has the following warning in its mapping plan:
 
 ```C#
 // WARNING - enum mismatches mapping PaymentTypeUs to PaymentTypeUk:
@@ -29,4 +29,4 @@ Mapper.WhenMapping
     PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque);
 ```
 
-This will also remove the enum mapping mismatch warning from the mapping plan.
+... which removes the enum mapping mismatch warning from the mapping plan.
