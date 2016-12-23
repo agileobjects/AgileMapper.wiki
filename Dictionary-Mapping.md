@@ -42,7 +42,10 @@ var contactDetails = Mapper.Map(source).ToANew<ContactDetails>();
 The `contactDetails` variable has:
 
 * `Name` set to 'Steve'
-* `PhoneNumbers` set to a new, 3-element string array containing "01234 567890", "07890 654321" and "01234 987654"
+* `PhoneNumbers` set to a new, 3-element string array containing:
+    * "01234 567890"
+    * "07890 654321" and
+    * "01234 987654"
 * `Addresses` set to a new, 1-element `List<Address>` containing an `Address`:
     * With `HouseNumber` set to '123' (parsed from the string)
     * With `StreetName` set to "Dictionary Street"
