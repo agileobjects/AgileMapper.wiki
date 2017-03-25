@@ -77,7 +77,6 @@ var dictionary = Mapper.Map(source).ToANew<Dictionary<string, object>>();
 
 The created `Dictionary` will have the following keys and values:
 
-```C#
 * "Name" set to "Bob"
 * "PhoneNumbers[0]" set to "01234 567890"
 * "PhoneNumbers[1]" set to "07890 123456"
@@ -85,6 +84,5 @@ The created `Dictionary` will have the following keys and values:
 * "Addresses[0].StreetName" set to "My Street"
 * "Addresses[1].HouseNumber" set to 456
 * "Addresses[1].StreetName" set to "Your Street"
-```
 
 Dictionary mapping is also [highly configurable](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration).
