@@ -51,3 +51,5 @@ The `contactDetails` variable has:
 * `Addresses` set to a new, 1-element `List<Address>` containing an `Address`:
     * With `HouseNumber` set to '123' ([parsed](/agileobjects/AgileMapper/wiki/Type-Conversion) from the string)
     * With `StreetName` set to "Dictionary Street"
+
+Dictionary mapping is also [highly configurable](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration).
