@@ -7,7 +7,7 @@ AgileMapper has extensive support for mapping to and from Dictionaries. Out of t
 * Dictionaries can contain all or a mixture of value type values, collections and complex types - anything with a matching key is used
 * Target members with no matching key in the dictionary are ignored
 
-### Default Behaviour
+### Mapping From A Dictionary
 
 For example, the following target type:
 
