@@ -19,7 +19,7 @@
     - [Dictionaries](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration)
     - [Ignoring members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
     - [Object identifiers](/agileobjects/AgileMapper/wiki/Configuring-Object-Identifiers)
-    - [Object construction](/agileobjects/AgileMapper/wiki/Configuring-Object-Creation)
+    - [Object construction](/agileobjects/AgileMapper/wiki/Configuring-Object-Construction)
     - [Derived type pairs](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types)
     - [Exception handling](/agileobjects/AgileMapper/wiki/Configuring-Exception-Handling)
     - [Mapping callbacks](/agileobjects/AgileMapper/wiki/Configuring-Mapping-Callbacks)
