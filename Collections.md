@@ -9,8 +9,9 @@ The following collection types are supported by default:
 - `IList<T>`
 - `List<T>`
 - [`Dictionary<string, T>`](/agileobjects/AgileMapper/wiki/Dictionary-Mapping)
+- [`IDictionary<string, T>`](/agileobjects/AgileMapper/wiki/Dictionary-Mapping)
 
-Generic `List<T>` instances are created for interface-type members. If a member is already populated with something other than an array, the existing object will be reused.
+Generic `List<T>` instances are created for interface-type members. If a member is already populated with a non-readonly collection (e.g. an array), the existing object will be reused.
 
 [Updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges) of collections of identifiable objects (i.e. Entities) are performed in an id-aware manner.
 
