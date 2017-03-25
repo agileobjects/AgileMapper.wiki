@@ -85,4 +85,6 @@ The created `Dictionary` will have the following keys and values:
 * `"Addresses[1].HouseNumber"` set to 456
 * `"Addresses[1].StreetName"` set to "Your Street"
 
-Dictionary mapping is also [highly configurable](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration).
+## Configuration
+
+Dictionary mapping is [highly configurable](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration).
