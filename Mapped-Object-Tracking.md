@@ -1,6 +1,6 @@
 There are two circumstances in which you might want to keep track of objects mapped during a mapping:
 
-### Circular Relationships
+### Circular References
 
 If you're mapping objects with circular references to each other, for example:
 
