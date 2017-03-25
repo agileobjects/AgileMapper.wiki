@@ -2,4 +2,4 @@ By default, objects are created using the 'greediest' public constructor - the o
 
 If an object takes a complex type constructor parameter, an instance will be created and passed in as an argument. An exception to this is 'copy constructors' - a constructor which takes a parameter of its own type - to avoid infinite loops, these constructors are ignored during constructor selection.
 
-If required, object construction is [highly configurable](/agileobjects/AgileMapper/wiki/Configuring-Object-Construction).
+If required, both [constructor parameters](/agileobjects/AgileMapper/wiki/Configuring-Constructor-Arguments) and [object construction](/agileobjects/AgileMapper/wiki/Configuring-Object-Construction) can be configured.
