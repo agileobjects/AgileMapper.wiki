@@ -1,6 +1,6 @@
 ## Overview
 
-AgileMapper is a zero-configuration, [highly-configurable](/agileobjects/AgileMapper/wiki/Configuration) object-object mapper with [viewable execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans), targeting [.NET Standard 1.0](https://docs.microsoft.com/en-us/dotnet/articles/standard/library). It performs object creation, id-aware [updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges), and can be used via a [static or instance](/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers) API.
+AgileMapper is a zero-configuration, [highly-configurable](/agileobjects/AgileMapper/wiki/Configuration) object-object mapper with [viewable execution plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans), conforming to [.NET Standard 1.0](https://docs.microsoft.com/en-us/dotnet/articles/standard/library). It performs object creation, id-aware [updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges), and can be used via a [static or instance](/agileobjects/AgileMapper/wiki/Static-vs-Instance-Mappers) API.
 
 Mapping functions are created and cached the first time two types are mapped - no up-front configuration is necessary. You can [cache up-front](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) if you want to, though.
 
