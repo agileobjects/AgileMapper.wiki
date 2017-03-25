@@ -1,4 +1,4 @@
-AgileMapper has extensive support for mapping from Dictionaries. Out of the box:
+AgileMapper has extensive support for mapping to and from Dictionaries. Out of the box:
 
 * Only dictionaries with string keys are supported
 * Dictionary keys must match target member names exactly, ignoring case ([configurable](#configuring-keys))
