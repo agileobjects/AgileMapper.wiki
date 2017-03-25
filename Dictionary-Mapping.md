@@ -41,7 +41,7 @@ var source = new Dictionary<string, string>
 var contactDetails = Mapper.Map(source).ToANew<ContactDetails>();
 ```
 
-The `contactDetails` variable has:
+The created `contactDetails` will have the following property values:
 
 * `Name` set to 'Steve'
 * `PhoneNumbers` set to a new, 3-element string array containing:
@@ -51,5 +51,40 @@ The `contactDetails` variable has:
 * `Addresses` set to a new, 1-element `List<Address>` containing an `Address`:
     * With `HouseNumber` set to '123' ([parsed](/agileobjects/AgileMapper/wiki/Type-Conversion) from the string)
     * With `StreetName` set to "Dictionary Street"
+
+### Mapping To A Dictionary
+
+The following source `ContactDetails`:
+
+```C#
+var source = new ContactDetails
+{
+    Name = "Bob",
+    PhoneNumbers = new[] { "01234 567890", "07890 123456" },
+    Addresses = new[]
+    {
+        new Address { HouseNumber = 123, StreetName = "My Street" },
+        new Address { HouseNumber = 456, StreetName = "Your Street" }
+    }
+};
+```
+
+...can be mapped to a dictionary:
+
+```C#
+var dictionary = Mapper.Map(source).ToANew<Dictionary<string, object>>();
+```
+
+The created `Dictionary` will have the following keys and values:
+
+```C#
+* "Name" set to "Bob"
+* "PhoneNumbers[0]" set to "01234 567890"
+* "PhoneNumbers[1]" set to "07890 123456"
+* "Addresses[0].HouseNumber" set to 123
+* "Addresses[0].StreetName" set to "My Street"
+* "Addresses[1].HouseNumber" set to 456
+* "Addresses[1].StreetName" set to "Your Street"
+```
 
 Dictionary mapping is also [highly configurable](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration).
