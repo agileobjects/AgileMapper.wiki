@@ -8,6 +8,7 @@
 - [Object updating](Performing-Updates)
 - [Object merging](Performing-Merges)
 - [Using execution plans](Using-Execution-Plans)
+- [Null results](Null-Results)
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
 - [Static vs Instance](Static-vs-Instance-Mappers)
