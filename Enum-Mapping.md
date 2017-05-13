@@ -5,7 +5,7 @@ Enums can be mapped from:
 
 ### Enum Mapping Mismatches
 
-[Mapping plans](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) warn you of enum mapping mismatches when mapping from one enum type to another. For example, a mapping between the following enums:
+[Mapping plans](Using-Execution-Plans) warn you of enum mapping mismatches when mapping from one enum type to another. For example, a mapping between the following enums:
 
 ```C#
 // Source enum:
