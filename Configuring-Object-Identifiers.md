@@ -1,4 +1,4 @@
-Objects are identified during collection [updates](/agileobjects/AgileMapper/wiki/Performing-Updates) and [merges](/agileobjects/AgileMapper/wiki/Performing-Merges) using members with the following names:
+Objects are identified during collection [updates](Performing-Updates) and [merges](Performing-Merges) using members with the following names:
 
 * `Id`
 * `<Type name>Id`
