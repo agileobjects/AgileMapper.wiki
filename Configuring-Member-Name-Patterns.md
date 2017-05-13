@@ -1,4 +1,4 @@
-If a naming convention prevents normal [member matching](/agileobjects/AgileMapper/wiki/Member-Matching), you can configure naming patterns to use to match names up. For example:
+If a naming convention prevents normal [member matching](Member-Matching), you can configure naming patterns to use to match names up. For example:
 
 ```C#
 public class ProductDto
