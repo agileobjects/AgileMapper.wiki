@@ -20,6 +20,7 @@
     - [Ignoring members](/agileobjects/AgileMapper/wiki/Ignoring-Target-Members)
     - [Object identifiers](/agileobjects/AgileMapper/wiki/Configuring-Object-Identifiers)
     - [Object construction](/agileobjects/AgileMapper/wiki/Configuring-Object-Construction)
+    - [Assembly scanning](agileobjects/AgileMapper/wiki/Assembly-Scanning)
     - [Derived type pairs](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types)
     - [Exception handling](/agileobjects/AgileMapper/wiki/Configuring-Exception-Handling)
     - [Mapping callbacks](/agileobjects/AgileMapper/wiki/Configuring-Mapping-Callbacks)
