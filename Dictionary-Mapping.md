@@ -49,7 +49,7 @@ The created `contactDetails` will have the following property values:
     * "07890 654321" and
     * "01234 987654"
 * `Addresses` set to a new, 1-element `List<Address>` containing an `Address`:
-    * With `HouseNumber` set to '123' ([parsed](/agileobjects/AgileMapper/wiki/Type-Conversion) from the string)
+    * With `HouseNumber` set to '123' ([parsed](Type-Conversion) from the string)
     * With `StreetName` set to "Dictionary Street"
 
 ### Mapping To A Dictionary
@@ -87,4 +87,4 @@ The created `Dictionary` will have the following keys and values:
 
 ## Configuration
 
-Dictionary mapping is [highly configurable](/agileobjects/AgileMapper/wiki/Dictionary-Mapping-Configuration).
+Dictionary mapping is [highly configurable](Dictionary-Mapping-Configuration).
