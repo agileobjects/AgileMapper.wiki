@@ -1,4 +1,4 @@
-Derived type pairing matches particular derived sources types to particular derived target types. Most of the time [this is done automatically](/agileobjects/AgileMapper/wiki/Derived-Types), but if your derived types aren't consistently-named, or you want to make derived type mapping conditional, you can configure it.
+Derived type pairing matches particular derived sources types to particular derived target types. Most of the time [this is done automatically](Derived-Types), but if your derived types aren't consistently-named, or you want to make derived type mapping conditional, you can configure it.
 
 For example:
 
@@ -41,4 +41,4 @@ Mapper.WhenMapping
    .MapTo<Dog>();                       // Create an instance of Dog
 ```
 
-Conditional derived type mappings can also be configured [for Dictionaries](/agileobjects/AgileMapper/wiki/Dictionary-Mapping#conditional-derived-types).
+Conditional derived type mappings can also be configured [for Dictionaries](Dictionary-Mapping#conditional-derived-types).
