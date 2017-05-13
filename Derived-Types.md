@@ -51,3 +51,12 @@ var resultAnimals = Mapper.Map(sourceAnimals).ToANew<AnimalDto[]>();
 ```
 
 In the second example above, the `Dog` -> `DogDto` and `Cat` -> `CatDto` types are paired by convention based on the names of the original `Animal` -> `AnimalDto` pairing. [You can configure](/agileobjects/AgileMapper/wiki/Pairing-Derived-Types) type pairs which don't have a consistent naming convention.
+
+### Configuring Assemblies to Scan
+
+By default, the mapper looks for derived types in the assembly in which the base type is declared. If there are other assemblies in which it should look, use:
+
+```C#
+mapper.WhenMapping
+    .LookForDerivedTypesIn(typeof(DerivedType1).Assembly, typeof(DerivedType2).Assembly);
+```
