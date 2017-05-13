@@ -58,5 +58,7 @@ By default, the mapper looks for derived types in the assembly in which the base
 
 ```C#
 mapper.WhenMapping
-    .LookForDerivedTypesIn(typeof(DerivedType1).Assembly, typeof(DerivedType2).Assembly);
+    .LookForDerivedTypesIn(
+        typeof(DerivedType1).Assembly,
+        typeof(DerivedType2).Assembly);
 ```
