@@ -1,4 +1,4 @@
-By default, the mapper looks for derived types in the assembly in which the base type is declared. If there are other assemblies in which it should look, use:
+By default, the assembly in which a base type is declared is searched for derived types. If there are additional assemblies which should be searched, use:
 
 ```C#
 Mapper.WhenMapping.LookForDerivedTypesIn(
