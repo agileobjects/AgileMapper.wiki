@@ -1,3 +1,15 @@
+If a target complex type member has no [matching source member](Member-Matching), no matched [constructor arguments](Object-Construction), and none of its child (or grandchild, etc.) members have matching source members, it will be mapped to null.
+
+For example:
+
+```C#
+var source = new { Name = "Frank" };
+var target = new Person { Name = "Charlie", Address = default(Address) };
+Mapper.Map(source).Over(target);
+
+// target.Address will be null
+```
+
 To configure a condition under which a complex type mapping should return null instead of an instantiated object, use (e.g.):
 
 ```C#
