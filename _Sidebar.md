@@ -10,7 +10,7 @@
 - [Using execution plans](Using-Execution-Plans)
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
-- [Static vs Instance](Static-vs-Instance-Mappers)
+- [Static vs Instance API](Static-vs-Instance-Mappers)
 - [Configuration](Configuration)
     - [Member values](Configuring-Member-Values)
     - [Constructor arguments](Configuring-Constructor-Arguments)
