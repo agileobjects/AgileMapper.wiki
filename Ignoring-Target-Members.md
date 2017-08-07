@@ -35,6 +35,8 @@ Mapper.WhenMapping
 
 Target members can be ignored in several other ways either globally (for all source and target types) or for specific source and target types:
 
+## More Options
+
 You can ignore members by Type:
 
 ```C#
