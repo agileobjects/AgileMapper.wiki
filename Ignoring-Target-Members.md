@@ -26,10 +26,89 @@ Multiple fields can be ignored with a single configuration, and ignores can be m
 
 ```C#
 Mapper.WhenMapping
-    .From<OrderDto>()            // Apply when mapping from OrderDto
     .Over<Order>()               // Apply the ignores to Order updates only
     .If((dto, o) => dto.Id == 0) // Apply the ignores if OrderDto.Id is 0
     .Ignore(
         o => o.Id,
         o => o.DateCreated);     // Ignore Order.Id and Order.DateCreated
+```
+
+Target members can be ignored in several other ways either globally (for all source and target types) or for specific source and target types:
+
+You can ignore members by Type:
+
+```C#
+Mapper.WhenMapping
+    .IgnoreTargetMembersOfType<IDontMapMe>(); // Global ignore
+
+Mapper.WhenMapping
+    .From<MySource>() // Apply when mapping from MySource (optional)
+    .OnTo<MyTarget>() // Apply the ignore to MyTarget merges
+    .IgnoreTargetMembersOfType<IDontMapMe>(); // Ignore all IDontMapMe members
+```
+
+..by member type:
+
+```C#
+Mapper.WhenMapping
+    .IgnoreTargetMembersWhere(m => m.IsSetMethod); // Global ignore
+
+Mapper.WhenMapping
+    .ToANew<MyTarget>() // Apply the ignore to MyTarget creations
+    .IgnoreTargetMembersWhere(m => m.IsField); // Ignore all fields
+
+Mapper.WhenMapping
+    .From<MySource>() // Apply when mapping from MySource (optional)
+    .Over<MyTarget>() // Apply the ignore to MyTarget updates
+    .IgnoreTargetMembersWhere(m => m.IsProperty); // Ignore all properties
+```
+
+...by member name:
+
+```C#
+Mapper.WhenMapping
+    .IgnoreTargetMembersWhere(m => m.Name.Contains("NOPE")); // Global ignore
+
+Mapper.WhenMapping
+    .ToANew<MyTarget>() // Apply the ignore to MyTarget creations
+    .IgnoreTargetMembersWhere(m => m.Name.Contains("NOPE")); // Ignore
+```
+
+...by Attribute:
+
+```C#
+Mapper.WhenMapping
+    .IgnoreTargetMembersWhere(m => 
+        m.HasAttribute<IgnoreDataMember>()); // Global ignore
+
+Mapper.WhenMapping
+    .OnTo<MyTarget>() // Apply the ignore to MyTarget merges
+    .IgnoreTargetMembersWhere(m => 
+        m.HasAttribute<IgnoreDataMember>()); // Ignore
+```
+
+...by member path:
+
+```C#
+Mapper.WhenMapping
+    .IgnoreTargetMembersWhere(m => 
+        m.Path.Contains("Customer.Address")); // Global ignore
+
+Mapper.WhenMapping
+    .Over<MyTarget>() // Apply the ignore to MyTarget updates
+    .IgnoreTargetMembersWhere(m => 
+        m.Path == "Customer.Address"); // Ignore
+```
+
+...or by `MemberInfo` matcher:
+
+```C#
+Mapper.WhenMapping
+    .IgnoreTargetMembersWhere(m => 
+        m.IsFieldMatching(f => f.IsAssembly)); // Global ignore
+
+Mapper.WhenMapping
+    .Over<MyTarget>() // Apply the ignore to MyTarget updates
+    .IgnoreTargetMembersWhere(m => 
+        m.IsPropertyMatching(p => p.IsAssembly)); // Ignore
 ```
