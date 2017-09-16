@@ -1,6 +1,6 @@
 Value types, nullable types and strings are all parsed and converted out of the box using the `TryParse` methods from the BCL.
 
-`DateTime`s (and nullable `DateTime`s) are converted to strings using `value.ToString(CultureInfo.CurrentCulture.DateTimeFormat)`.
+`DateTime`s (and nullable `DateTime`s) are converted to strings using `value.ToString(CultureInfo.CurrentCulture.DateTimeFormat)`. Custom formatting strings [can be configured](To-String-Formatting) for to-string conversions.
 
 When parsing numerics, the default value will be applied in the following circumstances:
 
