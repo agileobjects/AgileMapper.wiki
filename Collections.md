@@ -3,6 +3,7 @@ The following collection types are supported by default:
 - Arrays
 - `IEnumerable`
 - `IEnumerable<T>`
+- `ReadOnlyCollection<T>`
 - `ICollection`
 - `ICollection<T>`
 - `Collection<T>`
