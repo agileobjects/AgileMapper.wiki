@@ -22,6 +22,7 @@
     - [Object identifiers](Configuring-Object-Identifiers)
     - [Object construction](Configuring-Object-Construction)
     - [Null results](Null-Results)
+    - [Cloning Mappers](Cloning-Mappers)
     - [Assembly scanning](Assembly-Scanning)
     - [Derived type pairs](Pairing-Derived-Types)
     - [Exception handling](Configuring-Exception-Handling)
