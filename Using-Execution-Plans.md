@@ -1,14 +1,21 @@
-Mappings are performed by creating an [expression tree](https://msdn.microsoft.com/en-us/library/mt654263.aspx), then compiling it to a function which is cached and executing. The cached function is the mapping execution plan.
+Mappings are performed by creating an [expression tree](https://msdn.microsoft.com/en-us/library/mt654263.aspx), then compiling it to a function which is cached and executed. The cached function is the mapping execution plan.
 
 ### Caching execution plans
 
 To cache an execution plan, use:
 
 ```C#
+// Cache the plan to map a PersonViewModel to a new instance of a Person:
 Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
+
+// Cache the plans to map a PersonViewModel:
+//  - to a new instance of a Person
+//  - over an existing instance of a Person ([updating](/agileobjects/AgileMapper/wiki/Performing-Updates))
+//  - onto an existing instance of a Person ([merging](/agileobjects/AgileMapper/wiki/Performing-Merges))
+Mapper.GetPlansFor<PersonViewModel>().To<Person>();
 ```
 
-By default, executions plans are created and cached the first time two types of objects are mapped - this is a [relatively] expensive operation, so if you'd like to choose when to incur the cost (on app start-up, for example), you can use a set of calls like the above to do so.
+By default, executions plans are created and cached the first time two types of objects are mapped - this is a [relatively] expensive operation, so if you'd like to choose when to incur the cost (on app start-up, for example), you can use a set of calls like the above.
 
 ### Viewing execution plans
 
@@ -18,12 +25,26 @@ Viewing an execution plan can help you:
 - See how your configuration is applied
 - Chase down any unexpected behaviour
 
-To view a plan, assign the result of the call to a variable and view it in the debugger:
+To view a plan, assign the result of the call to an explicitly-typed string variable and view it in the debugger:
 
 ```C#
-var plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
+string plan = Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 ```
 
-This plan looks like this:
+To view all the plans cached in a mapper, use:
+
+```C#
+Mapper.GetPlansFor<Person>.ToANew<PersonViewModel>();
+Mapper.GetPlansFor<PersonViewModel>.To<Person>();
+
+// View the four cached plans:
+//  - Person to a new PersonViewModel
+//  - PersonViewModel to a new Person
+//  - PersonViewModel updating an existing Person
+//  - PersonViewModel merging onto an existing Person
+var allPlans = Mapper.GetPlansInCache();
+```
+
+An example plan looks like this:
 
 ![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
