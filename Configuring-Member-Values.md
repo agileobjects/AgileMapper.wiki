@@ -10,14 +10,13 @@ Mapper.WhenMapping
     .To(p => p.Specification);   // p is the Product
 ```
 
-A source expression:
+A source expression (in this example supplied [inline](Inline-Configuration)):
 
 ```C#
-Mapper.WhenMapping
-    .From<ProductDto>()                 // Apply to ProductDto mappings
-    .ToANew<Product>()                  // Apply to Product creation only
+// Source, target and mapping types are implicit from the mapping:
+Mapper.Map(productDto).ToANew<Product>(cfg => cfg
     .Map(ctx => "$" + ctx.Source.Price) // ctx.Source is the ProductDto
-    .To(p => p.Price);                  // p is the Product
+    .To(p => p.Price));                 // p is the Product    
 ```
 
 A constant value:
