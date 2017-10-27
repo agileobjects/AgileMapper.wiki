@@ -12,6 +12,7 @@
 - [Object tracking](Mapped-Object-Tracking)
 - [Static vs Instance API](Static-vs-Instance-Mappers)
 - [Configuration](Configuration)
+    - [Inline configuration](Inline-Configuration)
     - [Member values](Configuring-Member-Values)
     - [Constructor arguments](Configuring-Constructor-Arguments)
     - [Member name patterns](Configuring-Member-Name-Patterns)
