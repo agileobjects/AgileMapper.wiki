@@ -26,10 +26,10 @@ Mapper.WhenMapping
     .From<CustomerDto>()              // Apply to CustomerDto mappings
     .ToANew<Customer>()               // Apply to Customer creations
     .Map((dto, c) => dto.CustomerNum) // Map CustomerDto.CustomerNum
-    .ToCtor<Guid>()                   // To Customer's Guid constructor argument
+    .ToCtor<Guid>()                   // To Customer's Guid constructor param
     .And                              // Not done configuring yet...
     .Map((dto, c) => dto.Name)        // Map CustomerDto.Name
-    .ToCtor("customerName");          // To Customer's 'customerName' argument
+    .ToCtor("customerName");          // To Customer's 'customerName' param
 ```
 
 ...or, if inline configuration is preferred:
@@ -39,10 +39,10 @@ Mapper.WhenMapping
 Mapper
     .Map(customerDto).ToANew<Customer>(cfg => cfg
         .Map((dto, c) => dto.CustomerNum) // Map CustomerDto.CustomerNum
-        .ToCtor<Guid>()                   // To Customer's Guid constructor argument
+        .ToCtor<Guid>()                   // To Customer's Guid constructor param
         .And                              // Not done configuring yet...
         .Map((dto, c) => dto.Name)        // Map CustomerDto.Name
-        .ToCtor("customerName"));         // To Customer's 'customerName' argument
+        .ToCtor("customerName"));         // To Customer's 'customerName' param
 ```
 
 In these examples the `string` `CustomerNum` is parsed and [converted](Type-Conversion) to the `Guid` `customerId` out of the box.
