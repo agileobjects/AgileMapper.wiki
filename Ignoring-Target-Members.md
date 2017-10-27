@@ -27,7 +27,7 @@ Multiple fields can be ignored with a single configuration, and ignores can be m
 ```C#
 // Source, target and mapping types are implicit from the mapping:
 Mapper
-    .Map(orderDto).Over(over, cfg => cfg
+    .Map(orderDto).Over(order, cfg => cfg
         .If((dto, o) => dto.Id == 0) // Apply the ignores if OrderDto.Id is 0
         .Ignore(
             o => o.Id,
