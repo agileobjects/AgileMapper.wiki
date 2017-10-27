@@ -34,7 +34,7 @@ Mapper
             o => o.DateCreated);     // Ignore Order.Id and Order.DateCreated
 ```
 
-Target members can be ignored in several other ways either globally (for all source and target types) or for specific source and target types:
+Target members can be ignored in several other ways, either globally (for all source and target types), or for specific source and target types.
 
 ## More Options
 
