@@ -31,4 +31,12 @@ Mapper.WhenMapping
     PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque);
 ```
 
-... which removes the enum mapping mismatch warning from the mapping plan.
+...which removes the enum mapping mismatch warning from the mapping plan.
+
+Enum pairing can also be configured [inline](Inline-Configuration):
+
+```C#
+Mapper
+    .Map(usBankAccount).ToANew<ukBankAccount>(cfg => cfg
+        .PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque));
+```
