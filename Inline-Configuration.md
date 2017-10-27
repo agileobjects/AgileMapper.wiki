@@ -22,7 +22,37 @@ var dto = mapper
         cfg => cfg.Map((p, d) => p.Price).To(d => d.Cost));
 ```
 
+To combine mapper configuration with inline configuration, use:
+
+```C#
+// Configuration in app startup code:
+mapper.WhenMapping
+    .From<Product>().To<ProductDto>()
+    .Map((p, d) => p.Spec).To(d => d.Specification);
+
+// Configuration at the point the mapping is performed:
+var dto = mapper
+    .Map(product).ToANew<ProductDto>(cfg => cfg
+        .Map((p, d) => p.Price).To(d => d.Cost));
+```
+
 Inline configuration can be supplied via the [static](Static-vs-Instance-Mappers) or [instance](Static-vs-Instance-Mappers) APIs.
+
+### Invalid Configuration
+
+If inline configuration is invalid, a `MappingConfigurationException` will be thrown when the mapping is attempted. For example:
+
+```C#
+// Supply two different sources for ProductDto.Specification;
+// throws an Exception!
+var dto = mapper
+    .Map(product).ToANew<ProductDto>(cfg => cfg
+        .Map((p, d) => p.Spec).To(d => d.Specification)
+        .And
+        .Map((p, d) => p.Price).To(d => d.Specification));
+````
+
+As usual, code which uses mapping should be covered by tests to prevent errors.
 
 ### Side Effects
 
@@ -51,4 +81,4 @@ var dto = mapper
         .Map((p, d) => p.Price).To(d => d.Cost))
 ```
 
-...examining the supplied specification and retrieving the cached configuration takes approximately 0.02 milliseconds. Over the course of 1 million mappings (*ie*: 1 million calls to `.Map()`, not one call to `.Map()` with 1 million objects), that adds up to a total delay of 20 seconds. This should be considered if mapping performance is a priority concern.
+...examining the supplied specification and retrieving the cached configuration takes approximately 0.02 milliseconds. Over the course of 1 million mappings (*ie*: 1 million calls to `.Map()`, not one call to `.Map()` with 1 million objects), that adds up to a total delay of 20 seconds. The more extensive the configuration, the longer the delay. This should be considered if mapping performance is a priority concern, and testing the performance difference is recommended in that case.
