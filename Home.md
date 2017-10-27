@@ -50,9 +50,12 @@ View an [execution plan](/agileobjects/AgileMapper/wiki/Using-Execution-Plans) t
 
 ```C#
 // For object creation:
-var mappingPlan = Mapper.GetPlanFor<Customer>().ToANew<CustomerViewModel>();
+string mappingPlan = Mapper.GetPlanFor<Customer>().ToANew<CustomerViewModel>();
 // For updates:
-var mappingPlan = Mapper.GetPlanFor<Customer>().Over<CustomerViewModel>();
+string mappingPlan = Mapper.GetPlanFor<Customer>().Over<CustomerViewModel>();
 // For merges:
-var mappingPlan = Mapper.GetPlanFor<Customer>().OnTo<CustomerViewModel>();
+string mappingPlan = Mapper.GetPlanFor<Customer>().OnTo<CustomerViewModel>();
+
+// For all three in one call:
+string mappingPlans = Mapper.GetPlansFor<Customer>().To<CustomerViewModel>();
 ```
