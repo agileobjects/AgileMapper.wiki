@@ -32,5 +32,5 @@ Mapper.WhenMapping
         {
             HasDiscount = true,
             Number = i
-        });
+        }));
 ```
