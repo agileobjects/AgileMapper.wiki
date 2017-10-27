@@ -31,14 +31,16 @@ var animals = Mapper.Map(animalViewModels).ToANew<List<Animal>>();
 // animals[1] is of type Dog
 ```
 
-...and can be applied conditionally:
+...and can be applied conditionally ([inline](Inline-Configuration) example):
 
 ```C#
-Mapper.WhenMapping
-   .From<AnimalViewModel>()             // Apply to AnimalViewModel mappings
-   .ToANew<Animal>()                    // Apply to Animal creation only
-   .If((avm, a) => avm.Sound == "Woof") // If the animal woofs
-   .MapTo<Dog>();                       // Create an instance of Dog
+Mapper
+    .Map(animalViewModels).ToANew<Animal[]>(cfg => cfg
+        .WhenMapping
+        .From<AnimalViewModel>()
+        .ToANew<Animal>()
+        .If((avm, a) => avm.Sound == "Woof") // If the animal woofs
+        .MapTo<Dog>());                      // Create an instance of Dog
 ```
 
 Conditional derived type mappings can also be configured [for Dictionaries](Dictionary-Mapping#conditional-derived-types).
