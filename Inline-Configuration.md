@@ -51,4 +51,4 @@ var dto = mapper
         .Map((p, d) => p.Price).To(d => d.Cost))
 ```
 
-...examining the supplied specification and retrieving the cached configuration takes approximately 0.02 milliseconds. Over the course of 1 million mappings (**ie**: 1 million calls to `.Map()`, not one call to `.Map()` with 1 million objects), that adds up to a total delay of 20 seconds. This should be considered if mapping performance is a priority concern.
+...examining the supplied specification and retrieving the cached configuration takes approximately 0.02 milliseconds. Over the course of 1 million mappings (*ie*: 1 million calls to `.Map()`, not one call to `.Map()` with 1 million objects), that adds up to a total delay of 20 seconds. This should be considered if mapping performance is a priority concern.
