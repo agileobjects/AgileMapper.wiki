@@ -12,3 +12,13 @@ Mapper.WhenMapping
     .InstancesOf<NamedCustomer>() // Apply to NamedCustomer mappings
     .IdentifyUsing(c => c.Name);  // Identify using NamedCustomer.Name
 ```
+
+Or, configured [inline](Inline-Configuration):
+
+```C#
+Mapper
+    .Map(customerDtos).ToANew<NamedCustomer[]>(cfg => cfg
+        .WhenMapping
+        .InstancesOf<NamedCustomer>()
+        .IdentifyUsing(c => c.Name)); // Identify using NamedCustomer.Name
+```
