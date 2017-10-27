@@ -21,3 +21,11 @@ var dto = mapper
         cfg => cfg.Map((p, d) => p.Spec).To(d => d.Specification),
         cfg => cfg.Map((p, d) => p.Price).To(d => d.Cost));
 ```
+
+Inline configuration can be supplied via the [static](Static-vs-Instance-Mappers) or [instance](Static-vs-Instance-Mappers) APIs.
+
+### Side Effects
+
+The first time an inline-configured mapping is performed, the mapper's configuration is cloned and combined with the the configuration you supply. The combined configuration is then cached.
+
+Finding the combined configuration for subsequent mappings incurs a small performance penalty.
