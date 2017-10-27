@@ -10,8 +10,8 @@ Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 
 // Cache the plans to map a PersonViewModel:
 //  - to a new instance of a Person
-//  - over an existing instance of a Person ([updating](/agileobjects/AgileMapper/wiki/Performing-Updates))
-//  - onto an existing instance of a Person ([merging](/agileobjects/AgileMapper/wiki/Performing-Merges))
+//  - over an existing instance of a Person ( [updating](/agileobjects/AgileMapper/wiki/Performing-Updates) )
+//  - onto an existing instance of a Person ( [merging](/agileobjects/AgileMapper/wiki/Performing-Merges) )
 Mapper.GetPlansFor<PersonViewModel>().To<Person>();
 ```
 
