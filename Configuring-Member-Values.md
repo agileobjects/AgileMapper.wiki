@@ -30,17 +30,17 @@ Mapper.WhenMapping
     .To(p => p.CompanyName);   // p is the Product
 ```
 
-The result of a function call:
+The result of a function call ([inline](Inline-Configuration)):
 
 ```C#
 Func<ProductDto, Product, string> companyNameFactory = 
     (dto, p) => dto.ManufaturerName + " Ltd";
-    
-Mapper.WhenMapping
-    .From<ProductDto>()        // Apply to ProductDto mappings
-    .Over<Product>()           // Apply to Product updates only
-    .Map(companyNameFactory)   // Map the factory function result
-    .To(p => p.CompanyName);   // p is the Product
+
+// Source, target and mapping types are implicit from the mapping:
+Mapper
+    .Map(productDto).ToANew<Product>(cfg => cfg
+        .Map(companyNameFactory)  // Map the factory function result
+        .To(p => p.CompanyName)); // p is the Product
 ```
 
 Any of these methods can be configured to be conditional:
@@ -52,4 +52,14 @@ Mapper.WhenMapping
     .If((dto, p) => dto.CompanyId == 0) // Apply only if CompanyId is 0
     .Map("No-one")                      // Always the same value
     .To(p => p.CompanyName);            // p is the Product
+```
+
+And in an [inline](Inline-Configuration) example:
+
+```C#
+Mapper
+    .Map(productDto).ToANew<Product>(cfg => cfg
+        .If((dto, p) => dto.CompanyId == 0) // Apply only if CompanyId is 0
+        .Map("No-one")                      // Always the same value
+        .To(p => p.CompanyName);            // p is the Product
 ```
