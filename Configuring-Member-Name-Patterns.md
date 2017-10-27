@@ -35,3 +35,25 @@ Mapper.WhenMapping
 ```
 
 Configured regex patterns must start with `^` and end with `$`, contain the capturing group `(.+)` to provide the part of a name to use for matching, and have a prefix and / or suffix.
+
+Naming patterns can also be configured [inline](Inline-Configuration)
+
+```C#
+var anonSource = new { _PriceValue = default(double) };
+
+// Source, target and mapping types are implicit from the mapping:
+Mapper
+    .Map(anonSource).ToANew<Product>(cfg => cfg
+        .UseNamePattern("^_(.+)Value$")); // Match '_PriceValue' to 'Price'
+```
+
+...or for specific source and target types:
+
+```C#
+var anonSource = new { _PriceValue = default(double) };
+
+Mapper.WhenMapping
+    .From(anonSource)  // Apply to this anon type mappings
+    .ToANew<Product>() // Apply to Product creations
+    .UseNamePattern("^_(.+)Value$"); // Match '_PriceValue' to 'Price'
+```
