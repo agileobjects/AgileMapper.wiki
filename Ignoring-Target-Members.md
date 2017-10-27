@@ -22,15 +22,16 @@ Mapper.WhenMapping
     .Ignore(o => o.Id); // Ignore the Order.Id property
 ```
 
-Multiple fields can be ignored with a single configuration, and ignores can be made conditional:
+Multiple fields can be ignored with a single configuration, and ignores can be made conditional. Here's an [inline configuration](Inline-Configuration) example:
 
 ```C#
-Mapper.WhenMapping
-    .Over<Order>()               // Apply the ignores to Order updates only
-    .If((dto, o) => dto.Id == 0) // Apply the ignores if OrderDto.Id is 0
-    .Ignore(
-        o => o.Id,
-        o => o.DateCreated);     // Ignore Order.Id and Order.DateCreated
+// Source, target and mapping types are implicit from the mapping:
+Mapper
+    .Map(orderDto).Over(over, cfg => cfg
+        .If((dto, o) => dto.Id == 0) // Apply the ignores if OrderDto.Id is 0
+        .Ignore(
+            o => o.Id,
+            o => o.DateCreated);     // Ignore Order.Id and Order.DateCreated
 ```
 
 Target members can be ignored in several other ways either globally (for all source and target types) or for specific source and target types:
@@ -114,3 +115,5 @@ Mapper.WhenMapping
     .IgnoreTargetMembersWhere(m => 
         m.IsPropertyMatching(p => p.IsAssembly)); // Ignore
 ```
+
+Again, all ignores can alternatively be configured [inline](Inline-Configuration).
