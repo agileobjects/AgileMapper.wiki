@@ -14,9 +14,10 @@ A source expression (in this example supplied [inline](Inline-Configuration)):
 
 ```C#
 // Source, target and mapping types are implicit from the mapping:
-Mapper.Map(productDto).ToANew<Product>(cfg => cfg
-    .Map(ctx => "$" + ctx.Source.Price) // ctx.Source is the ProductDto
-    .To(p => p.Price));                 // p is the Product    
+Mapper
+    .Map(productDto).ToANew<Product>(cfg => cfg
+        .Map(ctx => "$" + ctx.Source.Price) // ctx.Source is the ProductDto
+        .To(p => p.Price));                 // p is the Product    
 ```
 
 A constant value:
