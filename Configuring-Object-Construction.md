@@ -26,7 +26,9 @@ Configure a conditional custom factory using ([inline](Inline-Configuration) exa
 ```C#
 Mapper
     .Map(customerViewModels).ToANew<Customer[]>(cfg => cfg
-        .WhenMapping.To<Customer>()
+        .WhenMapping
+        .From<CustomerViewModel>()
+        .To<Customer>()
         .If((cvm, c) => cvm.Discount > 0) // Apply if view model Discount > 0
         .CreateInstancesUsing((cvm, c, i) => new Customer
         {
