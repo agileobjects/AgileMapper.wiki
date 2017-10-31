@@ -7,7 +7,7 @@
 - [Enum mapping](Enum-Mapping)
 - [Object updating](Performing-Updates)
 - [Object merging](Performing-Merges)
-- [Using + Caching execution plans](Using-Execution-Plans)
+- [Using execution plans](Using-Execution-Plans)
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
 - [Static vs Instance API](Static-vs-Instance-Mappers)
