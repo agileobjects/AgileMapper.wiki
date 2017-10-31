@@ -8,6 +8,14 @@ To cache an execution plan, use:
 // Cache the plan to map a PersonViewModel to a new instance of a Person:
 Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 
+// Cache the plan to map a Person to a new instance of a PersonViewModel;
+// map '<`Person.Title`> <`Person.Name`>' to `PersonViewModel.Name`:
+Mapper
+    .GetPlanFor<Person>()
+    .ToANew<PersonViewModel>(cfg => cfg
+        .Map((p, pvm) => p.Title + " " + p.Name)
+        .To(pvm => p.Name));
+
 // Cache the plans to map a PersonViewModel:
 //  - to a new instance of a Person
 //  - over an existing instance of a Person (an update)
@@ -15,7 +23,7 @@ Mapper.GetPlanFor<PersonViewModel>().ToANew<Person>();
 Mapper.GetPlansFor<PersonViewModel>().To<Person>();
 ```
 
-By default, executions plans are created and cached the first time two types of objects are mapped - this is a [relatively] expensive operation, so if you'd like to choose when to incur the cost (on app start-up, for example), you can use a set of calls like the above.
+By default, execution plans are created and cached the first time two types of objects are mapped - this is a [relatively] expensive operation, so if you'd like to choose when to incur the cost (on app start-up, for example), you can use a set of calls like the above.
 
 ### Viewing execution plans
 
