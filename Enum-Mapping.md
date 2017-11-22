@@ -19,8 +19,9 @@ enum PaymentTypeUk { Cash, Card, Cheque }
 ```C#
 // WARNING - enum mismatches mapping PaymentTypeUs to PaymentTypeUk:
 //  - PaymentTypeUs.Check matches no PaymentTypeUk
-//  - PaymentTypeUk.Cheque is matched by no PaymentTypeUs
 ```
+
+`PaymentTypeUk.Cheque` also mismatches, but the mapping is going from `PaymentTypeUs` -> `PaymentTypeUk`, and it only matters that all *source* values can be mapped to target values.
 
 ### Configuring Enum Pairs
 
