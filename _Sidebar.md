@@ -11,6 +11,7 @@
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
 - [Static vs Instance API](Static-vs-Instance-Mappers)
+- [Mapping validation](Validating-Mappings)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
     - [Member values](Configuring-Member-Values)
