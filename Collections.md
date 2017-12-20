@@ -5,13 +5,13 @@ The following collection types are supported by default:
 - `IEnumerable<T>`
 - `ICollection`
 - `ICollection<T>`
-- `IList<T>`
 - `List<T>`
-- `IReadOnlyCollection<T>`
+- `IList<T>`
 - `ReadOnlyCollection<T>`
+- `IReadOnlyCollection<T>`
 - `Collection<T>`
-- [`IDictionary<string, T>`](Dictionary-Mapping)
 - [`Dictionary<string, T>`](Dictionary-Mapping)
+- [`IDictionary<string, T>`](Dictionary-Mapping)
 
 Generic `List<T>` instances are created for interface-type members. If a member is already populated with a non-readonly collection (e.g. an array), the existing object will be reused.
 
