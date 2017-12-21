@@ -2,9 +2,9 @@ AgileMapper's [dictionary mapping](Dictionary-Mapping) also applies to [ExpandoO
 
 Out of the box:
 
-* Member names must match target member names exactly, ignoring case ([configurable](#configuring-keys))
-* Parent and child member names are matched to ExpandoObject member names separated with an underscore ([configurable](#configuring-separators)), or flattened - with no separator
-* Enumerable elements are matched to ExpandoObject member names by their index separated by underscores ([configurable](#configuring-element-indexes))
+* Member names must match target member names exactly, ignoring case ([configurable](Dynamic-Mapping-Configuration#configuring-member-names))
+* Parent and child member names are matched to ExpandoObject member names separated with an underscore ([configurable](Dynamic-Mapping-Configuration#configuring-separators)), or flattened - with no separator
+* Enumerable elements are matched to ExpandoObject member names by their index separated by underscores ([configurable](Dynamic-Mapping-Configuration#configuring-element-indexes))
 * ExpandoObjects can contain all or a mixture of value type values, collections and complex types - anything with a matching member name is used
 * Target members with no matching member in the ExpandoObject are ignored
 
