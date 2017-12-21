@@ -21,7 +21,7 @@ enum PaymentTypeUk { Cash, Card, Cheque }
 //  - PaymentTypeUs.Check matches no PaymentTypeUk
 ```
 
-`PaymentTypeUk.Cheque` also mismatches, but the mapping is going from `PaymentTypeUs` -> `PaymentTypeUk`, and it only matters that all *source* values can be mapped to target values.
+`PaymentTypeUk.Cheque` also mismatches, but the mapping is going from `PaymentTypeUs` -> `PaymentTypeUk`, and it only matters that all *source* values can be mapped to target values. This mismatch would cause an Exception if you use [mapping validation](Validating-Mappings).
 
 ### Configuring Enum Pairs
 
