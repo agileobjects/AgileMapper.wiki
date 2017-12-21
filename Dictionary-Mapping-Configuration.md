@@ -28,7 +28,7 @@ Mapper.WhenMapping
 
 ### Configuring Separators
 
-If the parts of nested member names in your source dictionary keys aren't separated with dots (or aren't separated at all), you can configure what to use instead. For example, this source dictionary:
+If the parts of nested member names in your source dictionary keys aren't separated with dots, you can configure what to use instead. For example, this source dictionary:
 
 ```C#
 var source = new Dictionary<string, string>
@@ -39,7 +39,7 @@ var source = new Dictionary<string, string>
 };
 ```
 
-...can be configured to map to `ContactDetails` like so:
+...uses '-' to separate member name parts, and can be configured to map to `ContactDetails` like so:
 
 ```C#
 Mapper.WhenMapping
@@ -48,18 +48,18 @@ Mapper.WhenMapping
     .UseMemberNameSeparator("-");
 ```
 
-If your keys don't use a separator, you can configure dictionary mapping like so:
+The `To<ContactDetails>()` line in this examples is optional - excluding it sets dictionary mapping to all target types to use a '-' separator.
+
+To map an object to a dictionary without using separators, use:
 
 ```C#
 Mapper.WhenMapping
-    .FromDictionaries
-    .To<ContactDetails>() // Optional
+    .From<ContactDetails>()
+    .ToDictionaries
     .UseFlattenedMemberNames();
 
-// Now matches keys Addresses[0]HouseNumber, Addresses[0]StreetName, etc.
+// Will now map to keys "Addresses[0]HouseNumber", "Addresses[0]StreetName", etc.
 ```
-
-The `To<ContactDetails>()` lines in these examples are optional - excluding them sets dictionary mapping to all target types to use a '-' separator or no separator respectively.
 
 ### Configuring Element Indexes
 
