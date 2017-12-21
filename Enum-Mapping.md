@@ -21,7 +21,7 @@ enum PaymentTypeUk { Cash, Card, Cheque }
 //  - PaymentTypeUs.Check matches no PaymentTypeUk
 ```
 
-`PaymentTypeUk.Cheque` also mismatches, but the mapping is going from `PaymentTypeUs` -> `PaymentTypeUk`, and it only matters that all *source* values can be mapped to target values. This mismatch would cause an Exception if you use [mapping validation](Validating-Mappings).
+`PaymentTypeUk.Cheque` also mismatches, but the mapping is going from `PaymentTypeUs` -> `PaymentTypeUk`, and it only matters that all *source* values can be mapped to target values. This mismatch would cause an exception if you use [mapping validation](Validating-Mappings).
 
 ### Configuring Enum Pairs
 
@@ -32,7 +32,7 @@ Mapper.WhenMapping
     PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque);
 ```
 
-...which removes the enum mapping mismatch warning from the mapping plan.
+...which removes the enum mapping mismatch warning from the mapping plan, and stops the validation exception.
 
 Enum pairing can also be configured [inline](Inline-Configuration):
 
