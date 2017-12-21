@@ -2,7 +2,7 @@ AgileMapper has extensive support for mapping to and from Dictionaries. Out of t
 
 * Only dictionaries with string keys are supported
 * Dictionary keys must match target member names exactly, ignoring case ([configurable](#configuring-keys))
-* Parent and child member names are matched to dictionary keys separated with a dot ([configurable](#configuring-separators))
+* Parent and child member names are matched to dictionary keys separated with a dot ([configurable](#configuring-separators)), or flattened - with no separator
 * Enumerable elements are matched to dictionary keys by their index inside square brackets ([configurable](#configuring-element-indexes))
 * Dictionaries can contain all or a mixture of value type values, collections and complex types - anything with a matching key is used
 * Target members with no matching key in the dictionary are ignored
@@ -35,7 +35,7 @@ var source = new Dictionary<string, string>
     ["PhoneNumbers[1]"] = "07890 654321",
     ["PhoneNumbers[2]"] = "01234 987654",
     ["Addresses[0].HouseNumber"] = "123",
-    ["Addresses[0].StreetName"] = "Dictionary Street"
+    ["Addresses[0]StreetName"] = "Dictionary Street"
 };
 
 var contactDetails = Mapper.Map(source).ToANew<ContactDetails>();
@@ -51,6 +51,8 @@ The created `contactDetails` will have the following property values:
 * `Addresses` set to a new, 1-element `List<Address>` containing an `Address`:
     * With `HouseNumber` set to '123' ([parsed](Type-Conversion) from the string)
     * With `StreetName` set to "Dictionary Street"
+
+Note that the `StreetName` key had no separator, but the mapping works anyway.
 
 ### Mapping To A Dictionary
 
@@ -73,6 +75,8 @@ var source = new ContactDetails
 
 ```C#
 var dictionary = Mapper.Map(source).ToANew<Dictionary<string, object>>();
+// or:
+var dictionaryInterface = Mapper.Map(source).ToANew<IDictionary<string, object>>();
 ```
 
 The created `Dictionary` will have the following keys and values:
