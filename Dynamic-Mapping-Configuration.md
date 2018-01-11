@@ -7,8 +7,8 @@ If your source ExpandoObject member names don't match target member names, you c
 ```C#
 dynamic source = new ExpandoObject();
 source.ContactName = "Steve";
-source.PhoneNums_0_ = "01234 567890";
-source.PhoneNums_1_ = "07890 654321";
+source.PhoneNums_0 = "01234 567890";
+source.PhoneNums_1 = "07890 654321";
 ```
 
 ...can be configured to map to a `ContactDetails` object like so:
@@ -31,8 +31,8 @@ If the parts of nested member names in your source ExpandoObject aren't separate
 ```C#
 IDictionary<string, object> source = new ExpandoObject();
 source["Name"] = "Sandra";
-source["Addresses_0_-HouseNumber"] = "123";
-source["Addresses_0_-StreetName"] = "Dynamic Lane";
+source["Addresses_0-HouseNumber"] = "123";
+source["Addresses_0-StreetName"] = "Dynamic Lane";
 ```
 
 ...uses '-' to separate member name parts, and can be configured to map to `ContactDetails` like so:
@@ -44,7 +44,7 @@ Mapper.WhenMapping
     .UseMemberNameSeparator("-");
 ```
 
-The `To<ContactDetails>()` line in this examples is optional - excluding it sets dynamic mapping to all target types to use a '-' separator. Of course, using this separator actually creates illegal member names - you won't be able to access them with `contactDetails.Addresses_0_-HouseNumber` - but because ExpandoObject implements an `IDictionary<string, object>`, the mapping works anyway.
+The `To<ContactDetails>()` line in this examples is optional - excluding it sets dynamic mapping to all target types to use a '-' separator. Of course, using this separator actually creates illegal member names - you won't be able to access them with `contactDetails.Addresses_0-HouseNumber` - but because ExpandoObject implements `IDictionary<string, object>`, the mapping works anyway.
 
 To map an object to an ExpandoObject without using separators, use:
 
@@ -54,18 +54,18 @@ Mapper.WhenMapping
     .ToDynamics
     .UseFlattenedMemberNames();
 
-// Will now map to keys "Addresses_0_HouseNumber", "Addresses_0_StreetName", etc.
+// Will now map to keys "Addresses_0HouseNumber", "Addresses_0StreetName", etc.
 ```
 
 ### Configuring Element Indexes
 
-If your member names don't have enumerable member element indexes formatted as '_i_', you can configure the pattern to use instead. For example, this source ExpandoObject:
+If your member names don't have enumerable member element indexes formatted as '_i', you can configure the pattern to use instead. For example, this source ExpandoObject:
 
 ```C#
 dynamic source = new ExpandoObject();
 source.Name = "Steve";
-source.PhoneNumbers_0 = "01234 567890";
-source.PhoneNumbers_1 = "07890 654321";
+source.PhoneNumbers_0_ = "01234 567890";
+source.PhoneNumbers_1_ = "07890 654321";
 ```
 
 ...can be configured to map to `ContactDetails` like so:
@@ -74,10 +74,10 @@ source.PhoneNumbers_1 = "07890 654321";
 Mapper.WhenMapping
     .FromDynamics
     .To<ContactDetails>()
-    .UseElementKeyPattern("_i");
+    .UseElementKeyPattern("_i_");
 ```
 
-An element key pattern must contain a single 'i' character as an enumerable index placeholder. Anything - or as in this example's suffix, nothing - can be placed before or after the i and will be inserted into enumerable element value ExpandoObject member names. As before, this actually allows you to create illegal member names, but because ExpandoObject implements an `IDictionary<string, object>`, the mapping works anyway.
+An element key pattern must contain a single 'i' character as an enumerable index placeholder. Anything - or nothing - can be placed before or after the i and will be inserted into enumerable element value ExpandoObject member names. As before, this actually allows you to create illegal member names, but because ExpandoObject implements `IDictionary<string, object>`, the mapping works anyway.
 
 ## Other Configuration
 
@@ -89,14 +89,14 @@ An ExpandoObject can be configured to map to various derived types based on a co
 
 ```C#
 dynamic source = new ExpandoObject();
-source._0__Name = "Fido";
-source._0__Type = AnimalType.Dog; // enum value
-source._0__Sound = "Woof";
-source._0__ChasesSticks = true;
-source._1__Name = "Kitty";
-source._1__Type = AnimalType.Cat; // enum value
-source._1__Sound = "Meow";
-source._1__LovesCatnip = true;
+source._0_Name = "Fido";
+source._0_Type = AnimalType.Dog; // enum value
+source._0_Sound = "Woof";
+source._0_ChasesSticks = true;
+source._1_Name = "Kitty";
+source._1_Type = AnimalType.Cat; // enum value
+source._1_Sound = "Meow";
+source._1_LovesCatnip = true;
 ```
 
 Can be configured to map to an `Animal`, `Dog : Animal`, `Cat : Animal` hierarchy like so:
