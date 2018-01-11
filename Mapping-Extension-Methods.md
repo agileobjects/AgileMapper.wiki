@@ -31,7 +31,7 @@ var customerViewModel = customer
     .Map(_ => _.Using(myInstanceScopedMapper))
     .ToANew<CustomerViewModel>();
 
-// [Update](Performing-Updates) a Customer from a CustomerSaveRequest using
+// Update a Customer from a CustomerSaveRequest using
 // the given instance-scoped mapper:
 customerSaveRequest
     .Map(_ => _.Using(myInstanceScopedMapper))
