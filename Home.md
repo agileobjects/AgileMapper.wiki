@@ -37,19 +37,19 @@ var clonedCustomer = customerToBeCloned.DeepClone();
 [Update](Performing-Updates) an object's members with values from another using:
 
 ```C#
-Mapper.Map(customerViewModel).Over(customer);
+Mapper.Map(customerSaveRequest).Over(customer);
 // Or:
-customerViewModel.Map().Over(customer);
+customerSaveRequest.Map().Over(customer);
 ```
 
 ### Merging
 
-[Update](Performing-Merges) an object's unpopulated members with values from another using:
+[Merge](Performing-Merges) an object's unpopulated members with values from another using:
 
 ```C#
-Mapper.Map(customerViewModel).OnTo(customer);
+Mapper.Map(customerDto).OnTo(customer);
 // Or:
-customerViewModel.Map().OnTo(customer);
+customerDto.Map().OnTo(customer);
 ```
 
 ## View a Mapping Execution Plan
