@@ -5,7 +5,7 @@ Enums can be mapped from:
 
 ### Flags Enums
 
-Flags enums are mapped from numeric, string, enum and character source values automatically. Strings can be a combination of comma-separated flag enum numeric values or member names - the combination will be parsed and mapped correctly.
+Flags enums are mapped automatically from numeric, string, enum and character source values. Strings can be a combination of comma-separated flag enum numeric values or member names - the combination will be parsed and mapped correctly.
 
 ### Enum Mapping Mismatches
 
