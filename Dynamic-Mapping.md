@@ -31,10 +31,10 @@ public class Specialty
 ```C#
 dynamic source = new ExpandoObject();
 source.Name = "Andy";
-source.PhoneNumbers_0_ = "01234 567890";
-source.PhoneNumbers_1_ = "07890 654321";
-source.Specialties_0__Id = 123;
-source.Specialties_0__Name = "Emergency Medicine";
+source.PhoneNumbers_0 = "01234 567890";
+source.PhoneNumbers_1 = "07890 654321";
+source.Specialties_0_Id = 123;
+source.Specialties_0_Name = "Emergency Medicine";
 source.Specialties_1_Id = 456;
 source.Specialties_1_Name = "Critical Care";
 
@@ -82,10 +82,10 @@ dynamic result = Mapper.Map(source).ToANew<dynamic>();
 The created `ExpandoObject` (in both cases) will have the following member names and values:
 
 * `"Name"` set to "Bob"
-* `"PhoneNumbers_0_"` set to "01234 567890"
-* `"PhoneNumbers_1_"` set to "07890 123456"
-* `"Specialties_0__Id"` set to 123
-* `"Specialties_0__Name"` set to "Emergency Medicine"
+* `"PhoneNumbers_0"` set to "01234 567890"
+* `"PhoneNumbers_1"` set to "07890 123456"
+* `"Specialties_0_Id"` set to 123
+* `"Specialties_0_Name"` set to "Emergency Medicine"
 
 ## Configuration
 
