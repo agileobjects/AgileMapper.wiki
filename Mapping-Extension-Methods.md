@@ -13,10 +13,10 @@ var customerViewModel = customer.Map().ToANew<CustomerViewModel>();
 // Deep-clone a Customer:
 var clonedCustomer = customerToBeCloned.DeepClone();
 
-// [Update](Performing-Updates) a Customer from a CustomerSaveRequest
+// Update a Customer from a CustomerSaveRequest
 customerSaveRequest.Map().Over(customer);
 
-// [Merge](Performing-Merges) a CustomerDto onto a Customer:
+// Merge a CustomerDto onto a Customer:
 customerDto.Map().OnTo(customer);
 ```
 
