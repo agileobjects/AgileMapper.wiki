@@ -33,7 +33,9 @@ var customerViewModel = customer
 
 // [Update](Performing-Updates) a Customer from a CustomerSaveRequest using
 // the given instance-scoped mapper:
-customerSaveRequest.Map(_ => _.Using(myInstanceScopedMapper)).Over(customer);
+customerSaveRequest
+    .Map(_ => _.Using(myInstanceScopedMapper))
+    .Over(customer);
 
 // etc.
 ```
