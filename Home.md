@@ -18,6 +18,8 @@ Create an object from another using:
 
 ```C#
 var customer = Mapper.Map(customerViewModel).ToANew<Customer>();
+// Or:
+var customer = customerViewModel.Map().ToANew<Customer>();
 ```
 
 ### Deep Cloning
@@ -25,7 +27,7 @@ var customer = Mapper.Map(customerViewModel).ToANew<Customer>();
 Deep-clone an object using:
 
 ```C#
-var clonedCustomer = Mapper.Clone(customerToBeCloned);
+var clonedCustomer = Mapper.DeepClone(customerToBeCloned);
 ```
 
 ### Updating
@@ -34,6 +36,8 @@ var clonedCustomer = Mapper.Clone(customerToBeCloned);
 
 ```C#
 Mapper.Map(customerViewModel).Over(customer);
+// Or:
+customerViewModel.Map().Over(customer);
 ```
 
 ### Merging
@@ -42,6 +46,8 @@ Mapper.Map(customerViewModel).Over(customer);
 
 ```C#
 Mapper.Map(customerViewModel).OnTo(customer);
+// Or:
+customerViewModel.Map().OnTo(customer);
 ```
 
 ## View a Mapping Execution Plan
@@ -58,4 +64,7 @@ string mappingPlan = Mapper.GetPlanFor<Customer>().OnTo<CustomerViewModel>();
 
 // For all three in one call:
 string mappingPlans = Mapper.GetPlansFor<Customer>().To<CustomerViewModel>();
+
+// For everything in the mapping cache:
+var allPlans = Mapper.GetPlansInCache();
 ```
