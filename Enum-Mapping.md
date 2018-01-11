@@ -3,6 +3,10 @@ Enums can be mapped from:
  - Other enums, strings or objects with a ToString() call, matched by enum member name case-insensitively
  - Any numeric value (int, long, decimal, etc), matched by enum member value
 
+### Flags Enums
+
+Flags enums are mapped from numeric, string, enum and character source values automatically. Strings can be a combination of comma-separated flag enum numeric values or member names - the combination will be parsed and mapped correctly.
+
 ### Enum Mapping Mismatches
 
 [Mapping plans](Using-Execution-Plans) warn you of enum mapping mismatches when mapping from one enum type to another. For example, a mapping between the following enums:
