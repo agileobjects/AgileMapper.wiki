@@ -28,6 +28,8 @@ Deep-clone an object using:
 
 ```C#
 var clonedCustomer = Mapper.DeepClone(customerToBeCloned);
+// Or:
+var clonedCustomer = customerToBeCloned.DeepClone();
 ```
 
 ### Updating
