@@ -12,6 +12,7 @@
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
 - [Static vs Instance API](Static-vs-Instance-Mappers)
+- [Mapping extension methods](Mapping-Extension-Methods)
 - [Mapping validation](Validating-Mappings)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
