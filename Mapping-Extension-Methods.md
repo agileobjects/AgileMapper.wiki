@@ -39,3 +39,23 @@ customerSaveRequest
 
 // etc.
 ```
+
+### Configuring Inline
+
+You can also configure extension-method mappings inline, for example:
+
+```C#
+var customerSaveRequest = customerDto.Map().ToANew<CustomerSaveRequest>(cfg => cfg
+    .Map((dto, csr) => dto.Id)
+    .To(csr => csr.CustomerId));
+```
+
+...and combine that with an instance-scoped mapper, for example:
+
+```C#
+customerSaveRequest
+    .Map(_ => _.Using(instanceMapper))
+    .Over(customer, cfg => cfg
+        .Map((csr, c) => csr.AddressSaveRequest)
+        .To(c => c.Address));
+```
