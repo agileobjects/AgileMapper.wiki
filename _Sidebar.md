@@ -3,6 +3,7 @@
 - [Object construction](Object-Construction)
 - [Type conversion](Type-Conversion)
 - [Collections](Collections)
+- [Entity mapping](Entity-Mapping)
 - [Dictionary mapping](Dictionary-Mapping)
 - [Dynamic mapping](Dynamic-Mapping)
 - [Enum mapping](Enum-Mapping)
