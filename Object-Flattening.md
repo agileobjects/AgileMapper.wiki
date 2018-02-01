@@ -1,0 +1,42 @@
+AgileMapper has a dedicated .Flatten() API which flattens objects in various ways. It is accessible:
+
+- Via the [static API](Static-vs-Instance-Mappers), at Mapper.Flatten(myObject)
+- Via the instance API, at myInstanceMapper.Flatten(myObject)
+- Via an [extension method](Mapping-Extension-Methods), at myObject.Flatten()
+
+Flattening produces an object including all the source object's string or value-type members. For example:
+
+```C#
+var customer = new Customer
+{
+    Name = "Mrs Customer",
+    Dob = new DateTime(1985, 11, 05),
+    Address = new Address
+    {
+        Line1 = "1 Street",
+        Postcode = "XY3 8HW"
+    }
+};
+
+var flat = Mapper.Flatten(myObject).ToDictionary();
+// flat is a Dictionary<string, object> containing:
+// ["Name"] = "Mrs Customer"
+// ["Dob"] = * DateTime 1985/11/05 *
+// ["Address.Line1"] = "1 Street"
+// ["Address.Postcode"] = "XY3 8HW"
+
+dynamic flat = myInstanceMapper.Flatten(myObject).ToDynamic();
+// flat is an ExpandoObject with members:
+// .Name = "Mrs Customer"
+// .Dob = * DateTime 1985/11/05 *
+// .Address_Line1 = "1 Street"
+// .Address.Postcode = "XY3 8HW"
+
+var flat = myObject.Flatten().ToQueryString();
+// flat is a query-string-formatted string with:
+//  Name=Mrs%20Customer
+// &Dob=11%2F5%2F1985%2012%3A00%3A00%20AM
+// &Address%2ELine1=1%20Street
+// &Address%2EPostcode=XY3%208HW
+```
+
