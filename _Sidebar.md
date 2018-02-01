@@ -9,6 +9,7 @@
 - [Enum mapping](Enum-Mapping)
 - [Object updating](Performing-Updates)
 - [Object merging](Performing-Merges)
+- [Object flattening](Object-Flattening)
 - [Using execution plans](Using-Execution-Plans)
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
