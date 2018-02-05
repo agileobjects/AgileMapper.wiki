@@ -16,6 +16,13 @@ Mapper.WhenMapping
 var orderDto = Mapper.Map(order).ToANew<OrderDto>();
 ```
 
+To re-run static Mapper configuration - for example in testing scenarios - use:
+
+```C#
+// Clears configuration and cached objects:
+Mapper.ResetDefaultInstance();
+``` 
+
 Using the static API enables mapping in less flexible scenarios where you aren't using [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection).
 
 ### Instance API
@@ -52,7 +59,7 @@ public class OrderMapperRegistry : Registry
         var mapperTwo = Mapper.CreateNew();
         // Do mapperTwo.WhenMapping configuration...
 
-        // Register mapperOne as the instance to pass to OrderTwoController:
+        // Register mapperTwo as the instance to pass to OrderTwoController:
         For<OrderTwoController>().Use<OrderTwoController>()
             .Ctor<IMapper>().Is(mapperTwo);
     }
