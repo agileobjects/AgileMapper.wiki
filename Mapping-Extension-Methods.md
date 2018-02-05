@@ -25,16 +25,15 @@ customerDto.Map().OnTo(customer);
 Mappings performed via these extension methods use the default mapper - the same one you map with via the [static Mapper API](Static-vs-Instance-Mappers). To use an instance mapper with an extension method, use:
 
 ```C#
-// Create a CustomerViewModel from a Customer using 
+// Deep-clone a Customer using 
 // the given instance-scoped mapper:
-var customerViewModel = customer
-    .Map(_ => _.Using(myInstanceScopedMapper))
-    .ToANew<CustomerViewModel>();
+var clonedCustomer = customer
+    .DeepCloneUsing(myInstanceScopedMapper);
 
 // Update a Customer from a CustomerSaveRequest using
 // the given instance-scoped mapper:
 customerSaveRequest
-    .Map(_ => _.Using(myInstanceScopedMapper))
+    .MapUsing(myInstanceScopedMapper)
     .Over(customer);
 
 // etc.
@@ -54,7 +53,7 @@ var customerSaveRequest = customerDto.Map().ToANew<CustomerSaveRequest>(cfg => c
 
 ```C#
 customerSaveRequest
-    .Map(_ => _.Using(instanceMapper))
+    .MapUsing(instanceMapper)
     .Over(customer, cfg => cfg
         .Map((csr, c) => csr.AddressSaveRequest)
         .To(c => c.Address));
