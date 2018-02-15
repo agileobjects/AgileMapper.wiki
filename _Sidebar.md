@@ -16,6 +16,7 @@
 - [Static vs Instance API](Static-vs-Instance-Mappers)
 - [Mapping extension methods](Mapping-Extension-Methods)
 - [Mapping validation](Validating-Mappings)
+- [Query Projection](Query-Projection)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
     - [Member values](Configuring-Member-Values)
