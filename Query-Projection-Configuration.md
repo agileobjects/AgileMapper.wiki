@@ -3,6 +3,7 @@ Query projection supports a subset of regular mapping [configuration](Configurat
 For example:
 
 ```C#
+// Configured on the default mapper, via the static API:
 Mapper.WhenMapping
     .From<Product>()           // Apply to Product mappings
     .To<ProductDto>()          // Apply to all ProductDto mappings
@@ -16,3 +17,25 @@ var productDtos = await context
     .Project().To<ProductDto>()
     .ToArrayAsync();
 ```
+
+In this case, the `Product.Spec` -> `ProductDto.Specification` custom [member value](Configuring-Member-Values) will be used in the projection because both the configuration and projection are performed using the default mapper.
+
+Because projections are performed by [IQueryProvider](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider)s, only the following configuration options are applied:
+
+- Custom [member values](Configuring-Member-Values), as above
+
+- Custom [constructor arguments](Configuring-Constructor-Arguments)
+
+- Custom [naming](Configuring-Member-Name-Patterns) patterns
+
+- To-String [formatting](To-String-Formatting)
+
+- Enum [pairing](Enum-Mapping#configuring-enum-pairs)
+
+- [Ignored](Ignoring-Target-Members) members
+
+- Object [factories](Configuring-Object-Construction)
+
+- Null [mapping results](Null-Results)
+
+In each case, it is up to you to provide values your IQueryProvider can support.
