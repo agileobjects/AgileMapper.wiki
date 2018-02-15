@@ -26,7 +26,7 @@ Because projections are performed by [IQueryProvider](https://docs.microsoft.com
 
 - Custom [constructor arguments](Configuring-Constructor-Arguments)
 
-- Custom [naming](Configuring-Member-Name-Patterns) patterns
+- Custom [naming patterns](Configuring-Member-Name-Patterns)
 
 - To-String [formatting](To-String-Formatting)
 
