@@ -42,6 +42,6 @@ Enum pairing can also be configured [inline](Inline-Configuration):
 
 ```C#
 Mapper
-    .Map(usBankAccount).ToANew<UkBankAccount>(cfg => cfg
+    .Map(usTransaction).ToANew<UkTransaction>(cfg => cfg
         .PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque));
 ```
