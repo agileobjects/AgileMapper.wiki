@@ -18,6 +18,7 @@
 - [Mapping validation](Validating-Mappings)
 - [Query Projection](Query-Projection)
     - [Configuration](Query-Projection-Configuration)
+    - [Derived Types](Projecting-to-Derived-Types)
     - [Recursion](Projecting-Recursive-Relationships)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
