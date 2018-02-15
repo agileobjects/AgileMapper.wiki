@@ -72,4 +72,4 @@ Because projections are performed by [IQueryProvider](https://docs.microsoft.com
 
 Most notably, [callbacks](Configuring-Mapping-Callbacks), [object tracking](Mapped-Object-Tracking) and [derived type pairing](Pairing-Derived-Types) are not supported - although you can [project to derived types](Projecting-to-Derived-Types) conditionally.
 
-In every case, it is up to you to provide values your IQueryProvider can support.
+In every case, it is up to you to configure values your IQueryProvider can support.
