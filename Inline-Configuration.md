@@ -6,6 +6,16 @@ var dto = mapper
         .Map((p, d) => p.Spec).To(d => d.Specification));
 ```
 
+...which also works in [query projections](Query-Projection), for example:
+
+```C#
+var dto = await context
+    .Products
+    .Project().To<ProductDto>(cfg => cfg
+        .Map(p => p.Spec).To(d => d.Specification))
+    .FirstOrDefaultAsync();
+```
+
 To supply multiple lines of configuration, use:
 
 ```C#
