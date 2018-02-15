@@ -18,6 +18,7 @@
 - [Mapping validation](Validating-Mappings)
 - [Query Projection](Query-Projection)
     - [Configuration](Query-Projection-Configuration)
+    - [Recursion](Projecting-Recursive-Relationships)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
     - [Member values](Configuring-Member-Values)
