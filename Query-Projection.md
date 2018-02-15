@@ -1,1 +1,13 @@
-AgileMapper can project an `IQueryable{T}` to any other type supported by the [`IQueryProvider`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider?view=netframework-4.7.1), which can increase performance by only selecting the required data from an underlying data store, and decrease lines of code by directly materializing a DTO or view model, instead of materializing then mapping entities.
+AgileMapper can project an `IQueryable{T}` to any other type supported by the [`IQueryProvider`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider), which can increase performance by only selecting the required data from an underlying data store, and decrease lines of code by directly materializing a DTO or view model, instead of materializing then mapping entities.
+
+Query projection supports a subset of regular mapping [configuration](Configuration), and can be configured [inline](Inline-Configuration). It also supports projection of recursive relationships to a specified depth.
+
+To project a query, use:
+
+```C#
+// Using an EF Core DbContext:
+var orderDtos = await context
+    .Orders
+    .Project().To<OrderDto>()
+    .ToListAsync();
+```
