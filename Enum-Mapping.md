@@ -33,7 +33,7 @@ To have `PaymentTypeUs.Check` map to `PaymentTypeUk.Cheque`, use:
 
 ```C#
 Mapper.WhenMapping
-    PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque);
+    .PairEnum(PaymentTypeUs.Check).With(PaymentTypeUk.Cheque);
 ```
 
 ...which removes the enum mapping mismatch warning from the mapping plan, and stops the validation exception.
