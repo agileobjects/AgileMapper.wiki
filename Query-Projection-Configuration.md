@@ -1,5 +1,7 @@
 Query projection supports a subset of the regular mapping [configuration](Configuration). Anything applicable configured using the [static](Static-vs-Instance-Mappers) `Mapper.WhenMapping` API or the instance `mapper.WhenMapping` API will also be used in query projections.
 
+### Static API
+
 For example:
 
 ```C#
@@ -20,6 +22,36 @@ var productDtos = await context
 
 In this case, the `Product.Spec` -> `ProductDto.Specification` custom [member value](Configuring-Member-Values) will be used in the projection because both the configuration and projection are performed using the default mapper.
 
+### Instance API
+
+You can achieve the same thing using an instance mapper by using `.ProjectUsing(mapper)` instead of `.Project()`. Any inline configuration you supply will be merged with the instance mapper's configuration in the usual way. For example:
+
+```C#
+// Configure an instance mapper via its API:
+mapper.WhenMapping
+    .From<Product>()           // Apply to Product mappings
+    .ProjectedTo<ProductDto>() // Apply to all ProductDto projections
+    .Map(p => p.Spec)          // Map Product.Spec
+    .To(p => p.Specification); // To ProductDto.Specification
+
+// Using an EF Core DbContext;
+// Product.Spec will be projected to ProductDto.Specification, and 
+// Product.Cost will be projected to ProductDto.Price conditionally:
+var productDtos = await context
+    .Products
+    .ProjectUsing(mapper).To<ProductDto>(cfg => cfg
+        .If(p => p.Cost > 0)
+        .Map(p => p.Cost)
+        .To(dto => dto.Price)
+        .But
+        .If(p => p.Cost == 0)
+        .Map(p => p.Price)
+        .To(dto => dto.Price))
+    .ToArrayAsync();
+```
+
+### Limitations
+
 Because projections are performed by [IQueryProvider](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider)s, only the following configuration options are applied:
 
 - Custom [member values](Configuring-Member-Values), as above
@@ -38,4 +70,6 @@ Because projections are performed by [IQueryProvider](https://docs.microsoft.com
 
 - Null [mapping results](Null-Results)
 
-In each case, it is up to you to provide values your IQueryProvider can support.
+Most notably, [callbacks](Configuring-Mapping-Callbacks), [object tracking](Mapped-Object-Tracking) and [derived type pairing](Pairing-Derived-Types) are not supported - although you can [project to derived types](Projecting-to-Derived-Types) conditionally.
+
+In every case, it is up to you to provide values your IQueryProvider can support.
