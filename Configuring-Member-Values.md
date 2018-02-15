@@ -10,7 +10,7 @@ Mapper.WhenMapping
     .To(p => p.Specification);   // p is the Product
 ```
 
-A source expression (in this example supplied [inline](Inline-Configuration)):
+A source expression (in this example, supplied [inline](Inline-Configuration)):
 
 ```C#
 // Source, target and mapping types are implicit from the mapping:
@@ -24,13 +24,13 @@ A constant value:
 
 ```C#
 Mapper.WhenMapping
-    .From<ProductDto>()        // Apply to ProductDto mappings
-    .OnTo<Product>()           // Apply to Product merges only
-    .Map("Company ABC")        // Always the same value
-    .To(p => p.CompanyName);   // p is the Product
+    .From<ProductDto>()      // Apply to ProductDto mappings
+    .OnTo<Product>()         // Apply to Product merges only
+    .Map("Company ABC")      // Always the same value
+    .To(p => p.CompanyName); // p is the Product
 ```
 
-The result of a function call ([inline](Inline-Configuration)):
+The result of a function call, ([inline](Inline-Configuration)):
 
 ```C#
 Func<ProductDto, Product, string> companyNameFactory = 
