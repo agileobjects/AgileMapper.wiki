@@ -96,3 +96,5 @@ var stringsDto = await context
 ```
 
 ...and so on.
+
+Note that it is not possible to use [Object Tracking](Mapped-Object-Tracking) in query projections, so [identity integrity](Mapped-Object-Tracking#identity-integrity) is not maintained.
