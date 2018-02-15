@@ -34,7 +34,7 @@ mapper.GetPlanFor<Customer>().ToANew<CustomerDto>();
 mapper.GetPlanFor<Product>().ToANew<ProductViewModel>();
 // etc.
 
-// Validate the cached plans are all complete:
+// Validate that the cached plans are all complete:
 mapper.ThrowNowIfAnyMappingPlanIsIncomplete();
 ```
 
