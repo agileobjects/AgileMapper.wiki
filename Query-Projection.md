@@ -11,3 +11,12 @@ var orderDtos = await context
     .Project().To<OrderDto>()
     .ToListAsync();
 ```
+
+This uses the default mapper - the one used behind the scenes by the [static](Static-vs-Instance-Mappers) `Mapper` API. To project a query using a instance-scoped mapper, use:
+
+```C#
+var orderDtos = await context
+    .Orders
+    .ProjectUsing(mapper).To<OrderDto>()
+    .ToListAsync();
+```
