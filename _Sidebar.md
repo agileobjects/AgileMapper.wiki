@@ -20,6 +20,7 @@
     - [Configuration](Query-Projection-Configuration)
     - [Derived Types](Projecting-to-Derived-Types)
     - [Recursion](Projecting-Recursive-Relationships)
+    - [Entity Framework](Entity-Framework)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
     - [Member values](Configuring-Member-Values)
