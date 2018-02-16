@@ -1,0 +1,1 @@
+AgileMapper contains dedicated, version-specific support for Entity Framework 5, [Entity Framework 6](https://docs.microsoft.com/en-us/ef/ef6), and [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core).
