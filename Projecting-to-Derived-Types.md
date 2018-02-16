@@ -1,4 +1,4 @@
-If your [`IQueryProvider`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider) supports casting projected instances to a base Type, you can project to derived Types via configured conditions. For example:
+If your [`IQueryProvider`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider) [supports](Entity-Framework) casting projected instances to a base Type, you can project to derived Types via configured conditions. For example:
 
 ```C#
 // Using an EF Core DbContext:
