@@ -1,4 +1,4 @@
-You can project recursive relationships to a specified depth. For example, with these classes:
+If your [`IQueryProvider`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.iqueryprovider) [supports](Entity-Framework#recursion) it, you can project recursive relationships to a specified depth. For example, with these classes:
 
 ```C#
 // Entity:
