@@ -58,4 +58,4 @@ var allPlans = Mapper.GetPlansInCache();
 
 An example plan looks like this:
 
-![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_2070785600.gif)
+![An example mapping plan](https://gwb.blob.core.windows.net/mrsteve/Style-images-placeholder_173352/MappingPlan_45676864.gif)
