@@ -79,7 +79,9 @@ string mappingPlan = Mapper.GetPlanFor<Customer>().OnTo<CustomerViewModel>();
 string mappingPlans = Mapper.GetPlansFor<Customer>().To<CustomerViewModel>();
 
 // For query projection:
-string mappingPlan = Mapper.GetPlanForProjecting(context.Customers).To<CustomerViewModel>();
+string mappingPlan = Mapper
+    .GetPlanForProjecting(context.Customers)
+    .To<CustomerViewModel>();
 
 // For everything in the mapping cache:
 var allPlans = Mapper.GetPlansInCache();
