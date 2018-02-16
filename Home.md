@@ -24,7 +24,7 @@ var customer = customerViewModel.Map().ToANew<Customer>();
 
 ### Query Projection
 
-Project entities to another Type using:
+[Project](Query-Projection) entities to another Type using:
 
 ```C#
 var customerVm = await context
