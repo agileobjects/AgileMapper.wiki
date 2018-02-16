@@ -22,7 +22,9 @@ Mapper
 //  - onto an existing instance of a Person (a merge)
 Mapper.GetPlansFor<PersonViewModel>().To<Person>();
 
-// Cache the plan to project a Person to a PersonViewModel:
+// Cache the plan to project a Person to a PersonViewModel;
+// Projection plans are cached against the QueryProvider, so
+// an instance of the queryable being projected is required:
 Mapper.GetPlanForProjecting(context.People).To<PersonViewModel>();
 ```
 
