@@ -1,6 +1,6 @@
 ## Overview
 
-AgileMapper is a zero-configuration, [highly-configurable](Configuration) object-object mapper with [viewable execution plans](Using-Execution-Plans), targetting [.NET Standard 1.0](https://docs.microsoft.com/en-us/dotnet/articles/standard/library) and .NET 4.0. It performs object creation, id-aware [updates](Performing-Updates) and [merges](Performing-Merges), and can be used via a [static or instance](Static-vs-Instance-Mappers) API.
+AgileMapper is a zero-configuration, [highly-configurable](Configuration) object-object mapper with [viewable execution plans](Using-Execution-Plans), targetting [.NET Standard 1.0](https://docs.microsoft.com/en-us/dotnet/articles/standard/library) and .NET 4.0. It performs [query projections](Query-Projection), object creation, id-aware [updates](Performing-Updates) and [merges](Performing-Merges), and can be used via [extension methods](Mapping-Extension-Methods), or a [static or instance](Static-vs-Instance-Mappers) API.
 
 Mapping functions are created and cached the first time two types are mapped - no up-front configuration is necessary. You can [cache up-front](Using-Execution-Plans) if you want to, though.
 
@@ -20,6 +20,17 @@ Create an object from another using:
 var customer = Mapper.Map(customerViewModel).ToANew<Customer>();
 // Or:
 var customer = customerViewModel.Map().ToANew<Customer>();
+```
+
+### Query Projection
+
+Project entities to another Type using:
+
+```C#
+var customerVm = await context
+    .Customers
+    .Project().To<CustomerViewModel>()
+    .FirstAsync(c => c.Id == customerId);
 ```
 
 ### Deep Cloning
