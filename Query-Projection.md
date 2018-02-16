@@ -20,3 +20,14 @@ var orderDtos = await context
     .ProjectUsing(mapper).To<OrderDto>()
     .ToListAsync();
 ```
+
+### Viewing Projection Plans
+
+The [plan](Using-Execution-Plans) for a query projection can be viewed and cached just like those for regular mappings, but because they're cached against the IQueryProvider's Type, an instance of the queryable being projected is required.
+
+For example:
+
+```C#
+// Cache the plan to project a Person to a PersonDto;
+Mapper.GetPlanForProjecting(context.People).To<PersonDto>();
+```
