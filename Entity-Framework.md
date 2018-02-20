@@ -30,7 +30,7 @@ EF5 and EF6 do not support casting a projected Type to its base Type, so do not 
 
 ### Recursion
 
-EF5 and EF6 do not support creating instances of a projected Type with differing numbers of member initialisations in the same query, so do not support projecting [recursive relationships](Projecting-Recursive-Relationships).
+EF5 and EF6 do not support creating instances of a projected Type with [differing numbers](https://stackoverflow.com/questions/39139402/the-type-appears-in-two-structurally-incompatible-initializations-within-a-singl) of member initialisations in the same query, so do not support projecting [recursive relationships](Projecting-Recursive-Relationships).
 
 ### Enumerable Members
 
