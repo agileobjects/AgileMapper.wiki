@@ -6,6 +6,7 @@
 - [Entity mapping](Entity-Mapping)
 - [Dictionary mapping](Dictionary-Mapping)
 - [Dynamic mapping](Dynamic-Mapping)
+- [Meta members](Meta-Members)
 - [Enum mapping](Enum-Mapping)
 - [Query Projection](Query-Projection)
     - [Configuration](Query-Projection-Configuration)
