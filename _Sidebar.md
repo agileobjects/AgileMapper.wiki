@@ -12,6 +12,7 @@
     - [Configuration](Query-Projection-Configuration)
     - [Derived Types](Projecting-to-Derived-Types)
     - [Recursion](Projecting-Recursive-Relationships)
+    - [Join entities](Join-Entities)
     - [Entity Framework](Entity-Framework)
 - [Object updating](Performing-Updates)
 - [Object merging](Performing-Merges)
