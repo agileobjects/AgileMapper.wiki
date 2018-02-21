@@ -27,7 +27,7 @@
     - [Constructor arguments](Configuring-Constructor-Arguments)
     - [Member name patterns](Configuring-Member-Name-Patterns)
     - [To-string formatting](To-String-Formatting)
-    - [Enum pairs](Enum-Mapping#configuring-enum-pairs)
+    - [Enum pairing](Enum-Mapping#configuring-enum-pairs)
     - [Dictionaries](Dictionary-Mapping-Configuration)
     - [Dynamics](Dynamic-Mapping-Configuration)
     - [Ignoring members](Ignoring-Target-Members)
