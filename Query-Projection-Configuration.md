@@ -1,4 +1,4 @@
-Query projection supports a subset of the regular mapping [configuration](Configuration). Anything applicable configured using the [static](Static-vs-Instance-Mappers) `Mapper.WhenMapping` API or the instance `mapper.WhenMapping` API will also be used in query projections.
+[Query projection](Query-Projection) supports a subset of the regular mapping [configuration](Configuration). Anything applicable configured using the [static](Static-vs-Instance-Mappers) `Mapper.WhenMapping` API or the instance `mapper.WhenMapping` API will also be used in query projections.
 
 ### Static API
 
