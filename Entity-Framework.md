@@ -2,6 +2,8 @@ AgileMapper contains version-specific support for Entity Framework 5, [Entity Fr
 
 ### Type Conversion
 
+The following conversions are supported, along with the same projections from and / or to Nullable types:
+
 | Projection from | Projection to | EF Core                | EF 6                   | EF 5                   |
 | --------------- | ------------- |:----------------------:|:----------------------:|:----------------------:|
 | Bool            | String        |<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul>|
@@ -24,14 +26,16 @@ AgileMapper contains version-specific support for Entity Framework 5, [Entity Fr
 
 \*** In decimal and double to-string conversion, EF 5 only includes the first two decimal places
 
-### Derived Types
+### Projection Features
 
-EF5 and EF6 do not support casting a projected Type to its base Type, so do not support projecting to [conditional derived types](Projecting-to-Derived-Types).
+| Feature                | EF Core                | EF 6                   | EF 5                   |
+| ---------------------- |:----------------------:|:----------------------:|:----------------------:|
+| Derived Types *        |<ul><li>- [x] </li></ul>|                        |                        |
+| Recursion **           |<ul><li>- [x] </li></ul>|                        |                        |
+| Collection Members *** |<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul>|                        |
 
-### Recursion
+\* EF5 and EF6 do not support casting a projected Type to its base Type, so do not support projecting to [conditional derived types](Projecting-to-Derived-Types).
 
-EF5 and EF6 do not support creating instances of a projected Type with [differing numbers](https://stackoverflow.com/questions/39139402/the-type-appears-in-two-structurally-incompatible-initializations-within-a-singl) of member initialisations in the same query, so do not support projecting [recursive relationships](Projecting-Recursive-Relationships).
+\** EF5 and EF6 do not support creating instances of a projected Type with [differing numbers](https://stackoverflow.com/questions/39139402/the-type-appears-in-two-structurally-incompatible-initializations-within-a-singl) of member initialisations in the same query, so do not support projecting [recursive relationships](Projecting-Recursive-Relationships).
 
-### Enumerable Members
-
-EF5 can only project to `IEnumerable{T}` members, not `ICollection{T}`, `List{T}`, `T[]`, etc.
+\*** EF5 can only project to `IEnumerable{T}` members, not `ICollection{T}`, `List{T}`, `T[]`, etc.
