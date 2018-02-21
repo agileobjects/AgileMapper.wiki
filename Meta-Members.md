@@ -25,6 +25,8 @@ class AccountDto
 
 - `FirstDeliveryAddressHasPostcode` - whether the first element in the source `DeliveryAddresses` collection has a non-default `Postcode` property value
 
+Meta members are also supported in [query projections](Query-Projection).
+
 ## Types of Meta Member
 
 ### Has&lt;MemberName&gt;
