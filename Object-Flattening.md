@@ -27,10 +27,10 @@ var flat = Mapper.Flatten(myObject).ToDictionary();
 
 dynamic flat = myInstanceMapper.Flatten(myObject).ToDynamic();
 // flat is an ExpandoObject with members:
-// .Name = "Mrs Customer"
-// .Dob = * DateTime 1985/11/05 *
-// .Address_Line1 = "1 Street"
-// .Address.Postcode = "XY3 8HW"
+// flat.Name = "Mrs Customer"
+// flat.Dob = * DateTime 1985/11/05 *
+// flat.Address_Line1 = "1 Street"
+// flat.Address.Postcode = "XY3 8HW"
 
 var flat = myObject.Flatten().ToQueryString();
 // flat is a query-string-formatted string with:
