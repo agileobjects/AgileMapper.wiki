@@ -61,7 +61,7 @@ Mapper.WhenMapping
         assembly => assembly.FullName.Contains(nameof(MyNamespace)));
 ```
 
-### Providing Services
+### Injecting Services
 
 Each of the `MapperConfiguration`-registration methods above support providing objects to make available during configuration. For example:
 
