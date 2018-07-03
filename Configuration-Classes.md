@@ -26,6 +26,8 @@ public class ProductMappingConfiguration : MapperConfiguration
 }
 ```
 
+In this example the default mapper is configured - the one used via the [static](Static-vs-Instance-Mappers) Mapper API.
+
 ### Applying Configurations
 
 `MapperConfiguration` classes can be discovered and applied in various ways.
