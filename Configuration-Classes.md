@@ -28,7 +28,7 @@ public class ProductMappingConfiguration : MapperConfiguration
 
 ### Applying Configurations
 
-Mapper configuration classes can be discovered and applied in various ways.
+`MapperConfiguration` classes can be discovered and applied in various ways.
 
 To apply a particular `MapperConfiguration` Type, supply it explicitly:
 
@@ -47,11 +47,12 @@ Mapper.WhenMapping
 To apply all `MapperConfiguration` Types from multiple Assemblies, supply the Assemblies:
 
 ```C#
-// Scan all assemblies from the AppDomain:
+// Scan all Assembliesfrom the AppDomain:
 Mapper.WhenMapping
     .UseConfigurations.From(AppDomain.CurrentDomain.GetAssemblies());
 
-// Scan all assemblies from the AppDomain which match the filter:
+// Scan all Assemblies from the AppDomain which match the filter -
+// Assembly scanning can be expensive, so this is advisable!
 Mapper.WhenMapping
     .UseConfigurations.From(
         AppDomain.CurrentDomain.GetAssemblies(),
@@ -60,7 +61,7 @@ Mapper.WhenMapping
 
 ### Providing Services
 
-Each of the `MappingConfiguration`-registration methods above support providing objects to be available during configuration. Use:
+Each of the `MapperConfiguration`-registration methods above support providing objects to be available during configuration. Use:
 
 ```C#
 // Get a Dependency Injection container and a logger:
@@ -72,10 +73,10 @@ Mapper.WhenMapping
     .UseConfigurations.FromAssemblyOf<Product>(diContainer, logger);
 ```
 
-...the DI container and Logger are now available to the `MappingConfiguration` class via the `GetServiceOrNull<TService>()` method:
+...the DI container and Logger are now available to the `MapperConfiguration` class via the `GetServiceOrNull<TService>()` method:
 
 ```C#
-public class ProductMappingConfiguration : MapperConfiguration
+public class MyMappingConfiguration : MapperConfiguration
 {
     protected override void Configure()
     {
@@ -116,5 +117,4 @@ public class ProductMappingConfiguration : MapperConfiguration
         logger.LogDebug("Product and Order mapping configured and registered");
     }
 }
-```
 ```
