@@ -25,7 +25,7 @@
 - [Mapping validation](Validating-Mappings)
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
-    - [Configuration-Classes](Configuration-Classes)
+    - [Configuration classes](Configuration-Classes)
     - [Member values](Configuring-Member-Values)
     - [Constructor arguments](Configuring-Constructor-Arguments)
     - [Member name patterns](Configuring-Member-Name-Patterns)
