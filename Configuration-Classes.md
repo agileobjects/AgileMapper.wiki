@@ -47,7 +47,7 @@ Mapper.WhenMapping
 To apply all `MapperConfiguration` Types from multiple Assemblies, supply the Assemblies:
 
 ```C#
-// Scan all Assembliesfrom the AppDomain:
+// Scan all Assemblies from the AppDomain:
 Mapper.WhenMapping
     .UseConfigurations.From(AppDomain.CurrentDomain.GetAssemblies());
 
@@ -61,14 +61,14 @@ Mapper.WhenMapping
 
 ### Providing Services
 
-Each of the `MapperConfiguration`-registration methods above support providing objects to be available during configuration. Use:
+Each of the `MapperConfiguration`-registration methods above support providing objects to make available during configuration. For example:
 
 ```C#
 // Get a Dependency Injection container and a logger:
 var diContainer = GetDiContainer();
 var logger = GetLogger();
 
-// Pass them into configuration class registration:
+// Pass to configuration class registration:
 Mapper.WhenMapping
     .UseConfigurations.FromAssemblyOf<Product>(diContainer, logger);
 ```
