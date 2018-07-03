@@ -1,4 +1,6 @@
-Multiple, dedicated configuration classes can be created by deriving from the abstract `MapperConfiguration` base class. `MapperConfiguration` provides the same configuration methods as the configuration API, and exposes services you inject.
+Multiple, dedicated configuration classes can be created by deriving from the abstract `MapperConfiguration` base class. This enables configuration to be split up and placed nearer where mapping is performed (although [inline](Inline-Configuration) is nearer).
+
+`MapperConfiguration` provides the same configuration API, and exposes services you inject.
 
 ### Configuration and Caching
 
@@ -40,3 +42,16 @@ Mapper.WhenMapping
     .UseConfigurations.FromAssemblyOf<Product>();
 ```
 
+To apply all `MapperConfiguration` Types from multiple Assemblies, supply the Assemblies:
+
+```C#
+// Scan all assemblies from the AppDomain:
+Mapper.WhenMapping
+    .UseConfigurations.From(AppDomain.CurrentDomain.GetAssemblies());
+
+// Scan all assemblies from the AppDomain which match the filter:
+Mapper.WhenMapping
+    .UseConfigurations.From(
+        AppDomain.CurrentDomain.GetAssemblies(),
+        assembly => assembly.FullName.Contains(nameof(MyNamespace)));
+```
