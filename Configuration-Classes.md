@@ -11,6 +11,7 @@ public class ProductMappingConfiguration : MapperConfiguration
 {
     protected override void Configure()
     {
+        // Configure default Mapper ProductDto -> Productmapping:
         WhenMapping
             .From<ProductDto>()
             .To<Product>()
@@ -19,6 +20,7 @@ public class ProductMappingConfiguration : MapperConfiguration
             .And
             .Ignore(p => p.Price, p => p.CatNum);
 
+        // Cache all Product -> ProductDto mapping plans:
         GetPlansFor<Product>().To<ProductDto>();
     }
 }
@@ -54,4 +56,65 @@ Mapper.WhenMapping
     .UseConfigurations.From(
         AppDomain.CurrentDomain.GetAssemblies(),
         assembly => assembly.FullName.Contains(nameof(MyNamespace)));
+```
+
+### Providing Services
+
+Each of the `MappingConfiguration`-registration methods above support providing objects to be available during configuration. Use:
+
+```C#
+// Get a Dependency Injection container and a logger:
+var diContainer = GetDiContainer();
+var logger = GetLogger();
+
+// Pass them into configuration class registration:
+Mapper.WhenMapping
+    .UseConfigurations.FromAssemblyOf<Product>(diContainer, logger);
+```
+
+...the DI container and Logger are now available to the `MappingConfiguration` class via the `GetServiceOrNull<TService>()` method:
+
+```C#
+public class ProductMappingConfiguration : MapperConfiguration
+{
+    protected override void Configure()
+    {
+        // Get references to the passed services:
+        var logger = GetServiceOrNull<ILogger>();
+        var diContainer = GetServiceOrNull<IContainer>();
+
+        // Create a new mapper for Product mapping:
+        var productMapper = CreateNewMapper();
+
+        // Configure productMapper Product -> ProductDto mapping:
+        productMapper.WhenMapping
+            .From<ProductDto>()
+            .To<Product>()
+            .Map((dto, p) => dto.Spec)
+            .To(p => p.Specification);
+
+        // Cache all Product -> ProductDto mapping plans:
+        productMapper.GetPlansFor<Product>().To<ProductDto>();
+
+        // Create a new mapper for Order mapping:
+        var orderMapper = CreateNewMapper();
+
+        // Configure orderMapper Order -> OrderDto create new mapping:
+        orderMapper.WhenMapping
+            .From<Order>()
+            .ToANew<OrderDto>()
+            .Map((o, dto) => o.Items.Sum(i => i.Cost))
+            .To(dto => dto.TotalCost);
+
+        // Cache the Order -> OrderDto create new mapping plan:
+        orderMapper.GetPlanFor<Order>().ToANew<OrderDto>();
+
+        // Register named IMapper instances with the container:
+        diContainer.RegisterInstance("ProductMapper", productMapper);
+        diContainer.RegisterInstance("OrderMapper", orderMapper);
+
+        logger.LogDebug("Product and Order mapping configured and registered");
+    }
+}
+```
 ```
