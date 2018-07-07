@@ -64,7 +64,7 @@ Mapper
         .To(p => p.CompanyName);            // p is the Product
 ```
 
-###Mapping Data Sources to the Root Target
+### Mapping Data Sources to the Root Target
 
 To map a data source to the root target object, use, *e.g*:
 
