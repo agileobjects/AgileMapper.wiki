@@ -75,7 +75,7 @@ Mapper.WhenMapping
     .UseConfigurations.FromAssemblyOf<Product>(diContainer, logger);
 ```
 
-...the DI container and Logger are now available to the `MapperConfiguration` class via the `GetServiceOrNull<TService>()` method:
+...the DI container and Logger are now available to the `MapperConfiguration` class via the `GetServiceOrThrow<TService>()` method:
 
 ```C#
 public class MyMappingConfiguration : MapperConfiguration
@@ -83,8 +83,8 @@ public class MyMappingConfiguration : MapperConfiguration
     protected override void Configure()
     {
         // Get references to the passed services:
-        var logger = GetServiceOrNull<ILogger>();
-        var diContainer = GetServiceOrNull<IContainer>();
+        var logger = GetServiceOrThrow<ILogger>();
+        var diContainer = GetServiceOrThrow<IContainer>();
 
         // Create a new mapper for Product mapping:
         var productMapper = CreateNewMapper();
@@ -120,3 +120,5 @@ public class MyMappingConfiguration : MapperConfiguration
     }
 }
 ```
+
+`GetServiceOrThrow()` throws a `MappingConfigurationException` is the requested service Type was not passed into configuration registration; to retrieve an optional service without throwing an exception, use `GetServiceOrNull()`.
