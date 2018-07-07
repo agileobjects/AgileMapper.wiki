@@ -63,3 +63,37 @@ Mapper
         .Map("No-one")                      // Always the same value
         .To(p => p.CompanyName);            // p is the Product
 ```
+
+###Mapping Data Sources to the Root Target
+
+To map a data source to the root target object, use, *e.g*:
+
+```C#
+// Source class - has a nested member 'Statistics':
+class Video
+{
+    public string Title { get; set; }
+    public int LengthInSeconds { get; set; }
+    public VideoStatistics Statistics { get; set; }
+}
+class VideoStatistics
+{
+    public int ViewCount { get; set; }
+}
+
+// Target class:
+public class VideoDto
+{
+    public string Title { get; set; }
+    public int LengthInSeconds { get; set; }
+    public int ViewCount { get; set; }
+}
+
+Mapper.WhenMapping
+    .From<Video>()
+    .To<VideoDto>()
+    .Map((v, dto) => v.Statistics)
+    .ToTarget();
+```
+
+In this example, the `ToTarget()` configuration causes `VideoDto.ViewCount` to be mapped from `Video.Statistics.ViewCount`.
