@@ -61,30 +61,49 @@ Mapper.WhenMapping
         assembly => assembly.FullName.Contains(nameof(MyNamespace)));
 ```
 
-### Injecting Services
-
-Each of the `MapperConfiguration`-registration methods above support providing objects to make available during configuration. For example:
+To apply all `MapperConfiguration` Types from the Assemblies current loaded into the `AppDomain`, use:
 
 ```C#
-// Get a Dependency Injection container and a logger:
-var diContainer = GetDiContainer();
-var logger = GetLogger();
-
-// Pass to configuration class registration:
+// Scan all Assemblies from the AppDomain:
 Mapper.WhenMapping
-    .UseConfigurations.FromAssemblyOf<Product>(diContainer, logger);
+    .UseConfigurations.FromCurrentAppDomain();
+
+// Scan all Assemblies from the AppDomain which match the filter -
+// Assembly scanning can be expensive, so this is advisable!
+Mapper.WhenMapping
+    .UseConfigurations.FromCurrentAppDomain(
+        assembly => assembly.FullName.Contains("MyCompanyName"));
 ```
 
-...the DI container and Logger are now available to the `MapperConfiguration` class via the `GetServiceOrThrow<TService>()` method:
+### Accessing Services
+
+Configured Service Providers are available to `MapperConfiguration` classes during configuration. For example:
+
+```C#
+// Get a Dependency Injection container:
+var diContainer = GetDiContainer();
+
+// Register the container:
+Mapper.WhenMapping.UseServiceProvider(diContainer);
+
+// Scan for MapperConfigurations:
+Mapper.WhenMapping
+    .UseConfigurations.FromAssemblyOf<Product>();
+```
+
+...the DI container and its registered services are now available to the `MapperConfiguration` class via the `GetService<TService>()` and `GetServiceProvider<TContainer>()` methods:
 
 ```C#
 public class MyMappingConfiguration : MapperConfiguration
 {
     protected override void Configure()
     {
-        // Get references to the passed services:
-        var logger = GetServiceOrThrow<ILogger>();
-        var diContainer = GetServiceOrThrow<IContainer>();
+        // Get a reference to the configured container:
+        var diContainer = GetServiceProvider<IUnityContainer>();
+
+        // Get a reference to a configured ILogger - this just passes 
+        // the request to the container and returns the result:
+        var logger = GetService<ILogger>();
 
         // Create a new mapper for Product mapping:
         var productMapper = CreateNewMapper();
@@ -120,5 +139,3 @@ public class MyMappingConfiguration : MapperConfiguration
     }
 }
 ```
-
-`GetServiceOrThrow()` throws a `MappingConfigurationException` is the requested service Type was not passed into configuration registration; to retrieve an optional service without throwing an exception, use `GetServiceOrNull()`.
