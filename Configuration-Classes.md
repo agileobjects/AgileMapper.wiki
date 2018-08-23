@@ -51,13 +51,13 @@ To apply all `MapperConfiguration` Types from multiple Assemblies, supply the As
 ```C#
 // Scan all Assemblies from the AppDomain:
 Mapper.WhenMapping
-    .UseConfigurations.From(AppDomain.CurrentDomain.GetAssemblies());
+    .UseConfigurations.From(assembly1, assembly2, assembly3);
 
-// Scan all Assemblies from the AppDomain which match the filter -
-// Assembly scanning can be expensive, so this is advisable!
+// Scan all the given Assemblies which match the filter -
+// Assembly scanning can be expensive, so this can be useful!
 Mapper.WhenMapping
     .UseConfigurations.From(
-        AppDomain.CurrentDomain.GetAssemblies(),
+        GetLotsOfAssemblies(),
         assembly => assembly.FullName.Contains(nameof(MyNamespace)));
 ```
 
