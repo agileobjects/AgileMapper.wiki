@@ -10,6 +10,7 @@ The following collection types are supported by default:
 - `ReadOnlyCollection<T>`
 - `IReadOnlyCollection<T>`
 - `Collection<T>`
+- `HashSet<T>`
 - [`Dictionary<string, T>`](Dictionary-Mapping)
 - [`IDictionary<string, T>`](Dictionary-Mapping)
 
