@@ -1,0 +1,85 @@
+A duck-typed dependency injection container can be configured, which is then available in mappings and configuration as a service provider.
+
+### Configuring A Service Provider
+
+To configure a service provider, use:
+
+```C#
+// Use a given Type => object provider Func:
+Mapper.WhenMapping
+    .UseServiceProvider(serviceType => CreateServiceType(serviceType));
+
+// Use a given (Type, string) => object provider Func:
+Mapper.WhenMapping
+    .UseServiceProvider((serviceType, name) => CreateServiceType(serviceType, name));
+
+// Use a duck-typed provider:
+Mapper.WhenMapping
+    .UseServiceProvider(myDuckTypedProvider);
+```
+
+### Using a Duck-Typed Provider
+
+The following methods will be used on a configured container, if they are available:
+
+ - `GetService(Type type)`
+ - `GetService(Type type, string name)`
+ - `GetInstance(Type type)`
+ - `GetInstance(Type type, string name)`
+ - `Resolve(Type type)`
+ - `Resolve(Type type, string name)`
+
+This covers (at least):
+
+- [.NET Core's IServiceProvider](https://docs.microsoft.com/en-us/dotnet/api/system.iserviceprovider.getservice)
+- [StructureMap](http://structuremap.github.io/quickstart) / [Lamar](https://jasperfx.github.io/lamar/documentation/ioc/resolving/get-a-service-by-plugintype)
+- [Unity](https://github.com/unitycontainer/unity)
+
+...but any container with methods matching these signatures will work.
+
+Which methods the registered container supports dictates which service-resolution methods will be available during a mapping or configuration. If none of these methods are present, a `MappingConfigurationException` will be thrown.
+
+### Accessing Services
+
+#### During Mapping
+
+Once a provider is configured, services can be accessed via a mapping context object:
+
+```C#
+// Register a duck-typed provider:
+Mapper.WhenMapping
+    .UseServiceProvider(serviceProvider);
+
+// Get an ILogger from the provider and use it at the start
+// and end of every mapping:
+Mapper.Before
+    .MappingBegins
+    .Call(ctx => ctx.GetService<ILogger>().Log("Mapping started"))
+    .And
+    .After
+    .MappingEnds
+    .Call(ctx => ctx.GetService<ILogger>().Log("Mapping complete"));
+```
+
+To retrieve the originally-configured provider, use `ctx.GetServiceProvider<TServiceProvider>()`.
+
+#### During Configuration
+
+To access services in a [MapperConfiguration](Configuration-Classes) instance, use:
+
+```C#
+public class MyMappingConfiguration : MapperConfiguration
+{
+    protected override void Configure()
+    {
+        // Get a reference to a configured .NET Core IServiceProvider:
+        var provider = GetServiceProvider<IServiceProvider>();
+
+        // Get a reference to a configured ILogger - this just passes 
+        // the request to the container and returns the result:
+        var logger = GetService<ILogger>();
+
+        logger.LogDebug("Configuration complete");
+    }
+}
+```
