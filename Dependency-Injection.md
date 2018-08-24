@@ -7,12 +7,12 @@ To configure a service provider, use:
 
 ```C#
 // Use a given Type => object provider Func:
-Mapper.WhenMapping
-    .UseServiceProvider(serviceType => CreateServiceType(serviceType));
+Mapper.WhenMapping.UseServiceProvider(serviceType => 
+    CreateServiceType(serviceType));
 
 // Use a given (Type, string) => object provider Func:
-Mapper.WhenMapping
-    .UseServiceProvider((serviceType, name) => CreateServiceType(serviceType, name));
+Mapper.WhenMapping.UseServiceProvider((serviceType, name) => 
+    CreateServiceType(serviceType, name));
 
 // Use a duck-typed provider:
 Mapper.WhenMapping
