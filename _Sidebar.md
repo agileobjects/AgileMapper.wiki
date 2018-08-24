@@ -26,6 +26,7 @@
 - [Configuration](Configuration)
     - [Configuring inline](Inline-Configuration)
     - [Configuration classes](Configuration-Classes)
+    - [Dependency injection](Dependency-Injection)
     - [Member values](Configuring-Member-Values)
     - [Constructor arguments](Configuring-Constructor-Arguments)
     - [Member name patterns](Configuring-Member-Name-Patterns)
