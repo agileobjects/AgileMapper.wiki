@@ -1,4 +1,5 @@
-A duck-typed dependency injection container can be configured, which is then available in mappings and configuration as a service provider.
+A service provider object or pair of functions can be configured and will be subsequently available 
+in mappings and configuration.
 
 ### Configuring A Service Provider
 
@@ -18,7 +19,7 @@ Mapper.WhenMapping
     .UseServiceProvider(myDuckTypedProvider);
 ```
 
-### Using a Duck-Typed Provider
+### Using a [Duck-Typed](https://en.wikipedia.org/wiki/Duck_typing) Provider
 
 The following methods will be used on a configured container, if they are available:
 
@@ -50,18 +51,19 @@ Once a provider is configured, services can be accessed via a mapping context ob
 Mapper.WhenMapping
     .UseServiceProvider(serviceProvider);
 
-// Get an ILogger from the provider and use it at the start
-// and end of every mapping:
+// Get the default ILogger from the provider and use it at the start
+// of every mapping. Get the 'PostLogger' ILogger instance and use it
+// at the end of every mapping:
 Mapper.Before
     .MappingBegins
     .Call(ctx => ctx.GetService<ILogger>().Log("Mapping started"))
     .And
     .After
     .MappingEnds
-    .Call(ctx => ctx.GetService<ILogger>().Log("Mapping complete"));
+    .Call(ctx => ctx.GetService<ILogger>("PostLogger").Log("Mapping complete"));
 ```
 
-To retrieve the originally-configured provider, use `ctx.GetServiceProvider<TServiceProvider>()`.
+To retrieve the originally-configured provider, use `ctx.GetServiceProvider<TServiceProvider>()`. Service providers and services are available in configured [member values](Configuring-Member-Values), [Exception handlers](Configuring-Exception-Handling) and [mapping callbacks](Configuring-Mapping-Callbacks).
 
 #### During Configuration
 
@@ -83,3 +85,25 @@ public class MyMappingConfiguration : MapperConfiguration
     }
 }
 ```
+
+If a named service is requested (`.GetService<TService>("MyService")`) and no named service provider function has been configured and no given service provider object has a service provider method with the `(Type, string) => object` signature, a `MappingConfigurationException` will be thrown.
+
+### Testing
+
+To test a `MapperConfiguration` without a service provider instance, use:
+
+```C#
+using AgileObjects.AgileMapper.Testing;
+
+var logger = new Mock<ILogger>().Object;
+var stubServiceProvider = new StubServiceProvider(logger);
+
+Mapper.WhenMapping
+    .UseServiceProvider(stubServiceProvider )
+    .UseConfigurations
+    .From<MyMapperConfiguration>();
+
+// Assert MyMapperConfiguration has been applied
+```
+
+The `StubServiceProvider` caches services in a `Dictionary{Type, object}` against their concrete and implemented interface Types; if more than one supplied object is of the same Type or implements the same interface, an Exception will be thrown.
