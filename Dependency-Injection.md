@@ -107,3 +107,5 @@ Mapper.WhenMapping
 ```
 
 The `StubServiceProvider` caches services in a `Dictionary{Type, object}` against their concrete and implemented interface Types; if more than one supplied object is of the same Type or implements the same interface, an Exception will be thrown.
+
+`StubServiceProvider` supports `GetService<TService>()`, but not `GetService<TService>(instanceName)`.
