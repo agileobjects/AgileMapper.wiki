@@ -15,8 +15,7 @@ Mapper.WhenMapping.UseServiceProvider((serviceType, name) =>
     CreateServiceType(serviceType, name));
 
 // Use a duck-typed provider:
-Mapper.WhenMapping
-    .UseServiceProvider(myDuckTypedProvider);
+Mapper.WhenMapping.UseServiceProvider(myDuckTypedProvider);
 ```
 
 ### Using a [Duck-Typed](https://en.wikipedia.org/wiki/Duck_typing) Provider
