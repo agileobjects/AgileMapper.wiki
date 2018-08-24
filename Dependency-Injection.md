@@ -47,8 +47,7 @@ Once a provider is configured, services can be accessed via a mapping context ob
 
 ```C#
 // Register a duck-typed provider:
-Mapper.WhenMapping
-    .UseServiceProvider(serviceProvider);
+Mapper.WhenMapping.UseServiceProvider(serviceProvider);
 
 // Get the default ILogger from the provider and use it at the start
 // of every mapping. Get the 'PostLogger' ILogger instance and use it
@@ -99,8 +98,7 @@ var stubServiceProvider = new StubServiceProvider(logger);
 
 Mapper.WhenMapping
     .UseServiceProvider(stubServiceProvider )
-    .UseConfigurations
-    .From<MyMapperConfiguration>();
+    .UseConfigurations.From<MyMapperConfiguration>();
 
 // Assert MyMapperConfiguration has been applied
 ```
