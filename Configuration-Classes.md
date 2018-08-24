@@ -75,9 +75,38 @@ Mapper.WhenMapping
         assembly => assembly.FullName.Contains("MyCompanyName"));
 ```
 
+### Ordering Configurations
+
+Calling `GetPlansFor<Source>().To<Target>()` caches the mapping function at the point you call it. If Types configured in the object graph are configured in more than one `MapperConfiguration`, you might need to define an order in which configuration classes are applied. Use:
+
+```C#
+// Configure aspects of Parent -> Parent mapping, which includes 
+// mapping Child -> Child. Apply this configuration after 
+// ChildMapperConfiguration is applied.
+[ApplyAfter(typeof(ChildMapperConfiguration))]
+public class ParentMapperConfiguration : MapperConfiguration
+{
+}
+
+// Configure aspects of Child -> Child mapping:
+public class ChildMapperConfiguration : MapperConfiguration
+{
+}
+```
+
+Defining circular references between configuration types will throw a `MappingConfigurationException`. Applying a configuration type before a type on which it declares an `ApplyAfter` dependency:
+
+```C#
+Mapper.WhenMapping.UseConfigurations
+    .From<ParentMapperConfiguration>()
+    .From<ChildMapperConfiguration>()
+```
+
+...throws a `MappingConfigurationException`.
+
 ### Accessing Services
 
-Configured Service Providers are available to `MapperConfiguration` classes during configuration. For example:
+[Configured Service Providers](Dependency-Injection) are available to `MapperConfiguration` classes. For example:
 
 ```C#
 // Get a Dependency Injection container:
