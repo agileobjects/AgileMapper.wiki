@@ -63,7 +63,7 @@ Mapper.Before
     .Call(ctx => ctx.GetService<ILogger>("PostLogger").Log("Mapping complete"));
 ```
 
-To retrieve the originally-configured provider, use `ctx.GetServiceProvider<TServiceProvider>()`. Service providers and services are available in configured [member values](Configuring-Member-Values), [Exception handlers](Configuring-Exception-Handling) and [mapping callbacks](Configuring-Mapping-Callbacks).
+To retrieve the originally-configured provider, use `ctx.GetServiceProvider<TServiceProvider>()`. Service providers and services are available in configured [member values](Configuring-Member-Values), [Exception handlers](Configuring-Exception-Handling), [mapping callbacks](Configuring-Mapping-Callbacks) and custom [object factories](Configuring-Object-Construction).
 
 #### During Configuration
 
