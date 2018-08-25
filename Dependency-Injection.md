@@ -19,7 +19,7 @@ Mapper.WhenMapping.UseServiceProvider(myDuckTypedProvider);
 
 ### Using a [Duck-Typed](https://en.wikipedia.org/wiki/Duck_typing) Provider
 
-The following methods will be used on a configured container, if they are available:
+The following methods will be used on a configured service provider, if they are available:
 
  - `GetService(Type type)`
  - `GetService(Type type, string name)`
