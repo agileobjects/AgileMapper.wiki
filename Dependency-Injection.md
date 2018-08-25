@@ -81,7 +81,12 @@ public class MyMappingConfiguration : MapperConfiguration
 }
 ```
 
-If a named service is requested (`.GetService<TService>("MyService")`) and no named service provider function has been configured and no given service provider object has a service provider method with the `(Type, string) => object` signature, a `MappingConfigurationException` will be thrown.
+If a named service is requested (`.GetService<TService>("MyService")`) and:
+
+- No named service provider function has been configured, and
+- No configured service provider has a method with the `(Type, string) => object` signature
+
+...a `MappingConfigurationException` will be thrown.
 
 ### Testing
 
