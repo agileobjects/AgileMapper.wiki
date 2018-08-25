@@ -1,5 +1,4 @@
-A service provider object or pair of functions can be configured and will be subsequently available 
-in mappings and configuration.
+A service provider object or pair of functions can be configured to be available in mappings and configuration.
 
 ### Configuring A Service Provider
 
