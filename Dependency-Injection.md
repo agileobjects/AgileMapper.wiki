@@ -42,7 +42,7 @@ Which methods the registered container supports dictates which service-resolutio
 
 #### During Mapping
 
-Once a provider is configured, services can be accessed via a mapping context object:
+Once a provider is configured, services can be accessed via the mapping context:
 
 ```C#
 // Register a duck-typed provider:
@@ -51,12 +51,10 @@ Mapper.WhenMapping.UseServiceProvider(serviceProvider);
 // Get the default ILogger from the provider and use it at the start
 // of every mapping. Get the 'PostLogger' ILogger instance and use it
 // at the end of every mapping:
-Mapper.Before
-    .MappingBegins
+Mapper.Before.MappingBegins
     .Call(ctx => ctx.GetService<ILogger>().Log("Mapping started"))
     .And
-    .After
-    .MappingEnds
+    .After.MappingEnds
     .Call(ctx => ctx.GetService<ILogger>("PostLogger").Log("Mapping complete"));
 ```
 
