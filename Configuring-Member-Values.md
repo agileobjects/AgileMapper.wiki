@@ -14,10 +14,9 @@ A source expression (in this example, supplied [inline](Inline-Configuration)):
 
 ```C#
 // Source, target and mapping types are implicit from the mapping:
-Mapper
-    .Map(productDto).ToANew<Product>(cfg => cfg
-        .Map(ctx => "$" + ctx.Source.Price) // ctx.Source is the ProductDto
-        .To(p => p.Price));                 // p is the Product    
+Mapper.Map(productDto).ToANew<Product>(cfg => cfg
+    .Map(ctx => "$" + ctx.Source.Price) // ctx.Source is the ProductDto
+    .To(p => p.Price));                 // p is the Product    
 ```
 
 A constant value:
@@ -28,6 +27,18 @@ Mapper.WhenMapping
     .OnTo<Product>()         // Apply to Product merges only
     .Map("Company ABC")      // Always the same value
     .To(p => p.CompanyName); // p is the Product
+```
+
+A value from an [injected service](Dependency-Injection):
+
+```C#
+// Retrieve an IDateTimeProvider instance from a configured
+// service provider, and use its UtcNow value:
+Mapper.WhenMapping
+    .From<OrderDto>()        // Apply to OrderDto mappings
+    .ToANew<Order>()         // Apply to Order creation
+    .Map(ctx => ctx.GetService<IDateTimeProvider>().UtcNow)
+    .To(o => o.DateCreated); // o is the Order
 ```
 
 The result of a function call, ([inline](Inline-Configuration)):
