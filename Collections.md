@@ -11,6 +11,7 @@ The following collection types are supported by default:
 - `IReadOnlyCollection<T>`
 - `Collection<T>`
 - `HashSet<T>`
+- `ISet<T>`
 - [`Dictionary<string, T>`](Dictionary-Mapping)
 - [`IDictionary<string, T>`](Dictionary-Mapping)
 
