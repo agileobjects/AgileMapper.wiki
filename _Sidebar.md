@@ -17,6 +17,7 @@
 - [Object updating](Performing-Updates)
 - [Object merging](Performing-Merges)
 - [Object flattening](Object-Flattening)
+- [Object unflattening](Object-Unflattening)
 - [Using execution plans](Using-Execution-Plans)
 - [Derived types](Derived-Types)
 - [Object tracking](Mapped-Object-Tracking)
