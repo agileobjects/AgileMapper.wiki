@@ -17,21 +17,33 @@ var customer = new Customer
         Postcode = "XY3 8HW"
     }
 };
+```
 
+...can be flattened to a Dictionary using:
+
+```C#
 var flat = Mapper.Flatten(myObject).ToDictionary();
 // flat is a Dictionary<string, object> containing:
 // ["Name"] = "Mrs Customer"
 // ["Dob"] = * DateTime 1985/11/05 *
 // ["Address.Line1"] = "1 Street"
 // ["Address.Postcode"] = "XY3 8HW"
+```
 
+...or a dynamic using:
+
+```C#
 dynamic flat = myInstanceMapper.Flatten(myObject).ToDynamic();
 // flat is an ExpandoObject with members:
 // flat.Name = "Mrs Customer"
 // flat.Dob = * DateTime 1985/11/05 *
 // flat.Address_Line1 = "1 Street"
 // flat.Address.Postcode = "XY3 8HW"
+```
 
+...or a query string-formatted string using:
+
+```C#
 var flat = myObject.Flatten().ToQueryString();
 // flat is a query-string-formatted string with:
 //  Name=Mrs%20Customer
