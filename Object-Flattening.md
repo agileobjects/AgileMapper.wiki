@@ -1,4 +1,4 @@
-AgileMapper has a dedicated `.Flatten()` API which flattens objects in various ways. It is accessible:
+AgileMapper matches flattened member names [as you'd expect](Member-Matching), but it also has a dedicated `.Flatten()` API which flattens objects in various ways. It is accessible:
 
 - Via the [static API](Static-vs-Instance-Mappers), using `Mapper.Flatten(myObject)`
 - Via the instance API, using `myInstanceMapper.Flatten(myObject)`
