@@ -1,4 +1,4 @@
-AgileMapper matches nested members from source members with flattened names [as you'd expect](Member-Matching), but it also has a dedicated `.Unflatten()` API which unflattens objects in various ways. It is accessible:
+AgileMapper matches nested members to source members with flattened names [as you'd expect](Member-Matching), but it also has a dedicated `.Unflatten()` API which unflattens objects in various ways. It is accessible:
 
 - Via the [static API](Static-vs-Instance-Mappers), using `Mapper.Unflatten(myObject)`
 - Via the instance API, using `myInstanceMapper.Unflatten(myObject)`
