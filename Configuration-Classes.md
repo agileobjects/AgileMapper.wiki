@@ -81,8 +81,8 @@ Calling `GetPlansFor<Source>().To<Target>()` caches the mapping function at the 
 
 ```C#
 // Configure aspects of Parent -> Parent mapping, which includes 
-// mapping Child -> Child. Apply this configuration after 
-// ChildMapperConfiguration is applied.
+// mapping Child -> Child. Automatically apply ChildMapperConfiguration,
+// then apply this configuration afterwards.
 [ApplyAfter(typeof(ChildMapperConfiguration))]
 public class ParentMapperConfiguration : MapperConfiguration
 {
@@ -94,15 +94,7 @@ public class ChildMapperConfiguration : MapperConfiguration
 }
 ```
 
-Defining circular references between configuration types will throw a `MappingConfigurationException`. Applying a configuration type before a type on which it declares an `ApplyAfter` dependency:
-
-```C#
-Mapper.WhenMapping.UseConfigurations
-    .From<ParentMapperConfiguration>()
-    .From<ChildMapperConfiguration>()
-```
-
-...throws a `MappingConfigurationException`.
+Chains of `ApplyAfter` attributes will be followed, with all configurations automatically applied in the defined order. Defining circular references between configuration types will throw a `MappingConfigurationException`. 
 
 ### Accessing Services
 
