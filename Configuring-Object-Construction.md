@@ -24,15 +24,14 @@ Mapper.WhenMapping
 Configure a conditional custom factory using ([inline](Inline-Configuration) example):
 
 ```C#
-Mapper
-    .Map(customerViewModels).ToANew<Customer[]>(cfg => cfg
-        .WhenMapping
-        .From<CustomerViewModel>()
-        .To<Customer>()
-        .If((cvm, c) => cvm.Discount > 0) // Apply if view model Discount > 0
-        .CreateInstancesUsing((cvm, c, i) => new Customer
-        {
-            HasDiscount = true,
-            Number = i
-        }));
+Mapper.Map(customerViewModels).ToANew<Customer[]>(cfg => cfg
+    .WhenMapping
+    .From<CustomerViewModel>()
+    .To<Customer>()
+    .If((cvm, c) => cvm.Discount > 0) // Apply if view model Discount > 0
+    .CreateInstancesUsing((cvm, c, i) => new Customer
+    {
+        HasDiscount = true,
+        Number = i
+    }));
 ```
