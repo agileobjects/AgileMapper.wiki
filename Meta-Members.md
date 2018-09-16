@@ -17,7 +17,7 @@ class AccountDto
 }
 ```
 
-`HasOrders`, `DeliveryAccountCount` and `FirstDeliveryAddressHasPostcode` are 'meta' members - members which contain information about other members. AgileMapper will automatically populate them as follows:
+`HasOrders`, `DeliveryAddressCount` and `FirstDeliveryAddressHasPostcode` are 'meta' members - members which contain information about other members. AgileMapper will automatically populate them as follows:
 
 - `HasOrders` - whether `Orders` is non-null and has a count greater than zero
 
