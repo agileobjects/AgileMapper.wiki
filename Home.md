@@ -2,7 +2,7 @@
 
 AgileMapper is a zero-configuration, [highly-configurable](Configuration) object-object mapper with [viewable execution plans](Using-Execution-Plans), targetting [.NET Standard 1.0+](https://docs.microsoft.com/en-us/dotnet/articles/standard/library) and .NET 3.5+. It performs [query projections](Query-Projection), object creation, deep clones, id-aware [updates](Performing-Updates) and [merges](Performing-Merges), and can be used via [extension methods](Mapping-Extension-Methods), or a [static or instance](Static-vs-Instance-Mappers) API.
 
-Mapping functions are created and cached the first time two types are mapped - no up-front configuration is necessary. You can [cache up-front](Using-Execution-Plans) if you want to, though.
+Mapping functions are created and cached the first time two types are mapped - no up-front configuration is necessary. You can [cache up-front](Using-Execution-Plans) if you prefer, though.
 
 [Available via NuGet](https://www.nuget.org/packages/AgileObjects.AgileMapper) and licensed with the [MIT licence](/agileobjects/AgileMapper/blob/master/LICENCE.md), you can install it via the [package manager console](https://docs.nuget.org/consume/package-manager-console):
 
@@ -27,7 +27,7 @@ var customer = customerViewModel.Map().ToANew<Customer>();
 [Project](Query-Projection) entities to another Type using:
 
 ```C#
-var customerVm = await context
+var customerVm = await dbContext
     .Customers
     .Project().To<CustomerViewModel>()
     .FirstAsync(c => c.Id == customerId);
