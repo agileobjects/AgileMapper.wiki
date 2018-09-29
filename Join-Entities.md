@@ -3,12 +3,18 @@ Many-to-many relationships are sometimes (_e.g._ [EF Core 2](https://www.learnen
 ```C#
 class Course
 {
+    [Key]
+    public int Id { get; set; }
+
     // One Course has many Students:
     public ICollection<CourseStudent> Students { get; set; }
 }
 
 class Student
 {
+    [Key]
+    public int Id { get; set; }
+
     // One Student has many Courses:
     public ICollection<CourseStudent> Courses { get; set; }
 }
@@ -26,14 +32,14 @@ class CourseStudent
 Often when projecting from entities to other types, we don't want the join entity, we want the _joined_ entity. For example:
 
 ```C#
-class StudentDto
+class CourseDto
 {
-    public ICollection<CourseDto> Courses { get; set; }
+    public ICollection<StudentDto> Students { get; set; }
 }
 ```
 
-In this case, the `StudentDto` contains a collection of `Course`s, not a collection of some joining DTO.
+In this case, the `CourseDto` contains a collection of `StudentDto`s, not a collection of `CourseStudentDto`s.
 
-AgileMapper recognises this sort of relationship and automatically projects via the join entity to the joined Type - in this case `CourseDto`.
+AgileMapper recognises this sort of relationship and projects via the join entity to the joined Type - in this case `StudentDto`.
 
-Projected joined entities are ordered using a join entity `Order` member if one exists, otherwise by using the joined Type's identifier.
+Projected joined entities are ordered using a join entity `Order` member if one exists, otherwise by using the joined Type's identifier. In this case because `CourseStudent` has no `Order` member, `Student.Id` will be used.
