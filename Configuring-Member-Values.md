@@ -88,7 +88,7 @@ Mapper.Map(productDto).ToANew<Product>(cfg => cfg
 
 ### Auto-Reversing Configured Data Sources
 
-By default, configured data sources only apply in the direction configured - configuring `ProductDto.Spec` -> `Product.Specification` doesn't make `Product.Specification` map to `ProductDto.Spec` if the reverse mapping is performed.
+By default, configured data sources only apply in the direction configured - configuring `ProductDto.Spec` -> `Product.Specification` doesn't make `Product.Specification` map to `ProductDto.Spec` when the reverse mapping is performed.
 
 To make every source- to target-member pairing you configure apply to mappings in either direction, use:
 
@@ -113,7 +113,7 @@ Mapper.WhenMapping
     .AndViceVersa();
 ```
 
-#### Opting Out
+#### Opting Out of Auto-Reversal
 
 If you use the mapper-level `AutoReverseConfiguredDataSources()` to set the default behaviour, source- to target-member pairings you configure for a particular pair of Types can opt out using:
 
