@@ -8,6 +8,12 @@ Mapper.WhenMapping
     .To<Product>()               // Apply to Product creation, updates and merges
     .Map(ctx => ctx.Source.Spec) // ctx.Source is the ProductDto
     .To(p => p.Specification);   // p is the Product
+
+// Or, more tersely:
+Mapper.WhenMapping
+    .From<ProductDto>().To<Product>()
+    .Map(dto => dto.Spec, p => p.Specification);
+
 ```
 
 A source expression (in this example, supplied [inline](Inline-Configuration)):
@@ -27,6 +33,11 @@ Mapper.WhenMapping
     .OnTo<Product>()         // Apply to Product merges only
     .Map("Company ABC")      // Always the same value
     .To(p => p.CompanyName); // p is the Product
+
+// Or, more tersely:
+Mapper.WhenMapping
+    .From<ProductDto>().OnTo<Product>()
+    .Map("Company ABC", p => p.CompanyName);
 ```
 
 A value from an [injected service](Dependency-Injection):
@@ -68,11 +79,10 @@ Mapper.WhenMapping
 And in an [inline](Inline-Configuration) example:
 
 ```C#
-Mapper
-    .Map(productDto).ToANew<Product>(cfg => cfg
-        .If((dto, p) => dto.CompanyId == 0) // Apply only if CompanyId is 0
-        .Map("No-one")                      // Always the same value
-        .To(p => p.CompanyName);            // p is the Product
+Mapper.Map(productDto).ToANew<Product>(cfg => cfg
+    .If((dto, p) => dto.CompanyId == 0) // Apply only if CompanyId is 0
+    .Map("No-one")                      // Always the same value
+    .To(p => p.CompanyName);            // p is the Product
 ```
 
 ### Mapping Data Sources to the Root Target
