@@ -1,6 +1,6 @@
 There are several ways of configuring a custom data source for a target member.
 
-A source member:
+**A source member**:
 
 ```C#
 Mapper.WhenMapping
@@ -16,7 +16,7 @@ Mapper.WhenMapping
 
 ```
 
-A source expression (in this example, supplied [inline](Inline-Configuration)):
+**A source expression** (in this example, supplied [inline](Inline-Configuration)):
 
 ```C#
 // Source, target and mapping types are implicit from the mapping:
@@ -25,7 +25,7 @@ Mapper.Map(productDto).ToANew<Product>(cfg => cfg
     .To(p => p.Price));                 // p is the Product    
 ```
 
-A constant value:
+**A constant value**:
 
 ```C#
 Mapper.WhenMapping
@@ -40,7 +40,7 @@ Mapper.WhenMapping
     .Map("Company ABC", p => p.CompanyName);
 ```
 
-A value from an [injected service](Dependency-Injection):
+**A value from an [injected service](Dependency-Injection)**:
 
 ```C#
 // Retrieve an IDateTimeProvider instance from a configured
@@ -52,18 +52,19 @@ Mapper.WhenMapping
     .To(o => o.DateCreated); // o is the Order
 ```
 
-The result of a function call, ([inline](Inline-Configuration)):
+**The result of a function call** ([inline](Inline-Configuration)):
 
 ```C#
 Func<ProductDto, Product, string> companyNameFactory = 
     (dto, p) => dto.ManufaturerName + " Ltd";
 
 // Source, target and mapping types are implicit from the mapping:
-Mapper
-    .Map(productDto).ToANew<Product>(cfg => cfg
-        .Map(companyNameFactory)  // Map the factory function result
-        .To(p => p.CompanyName)); // p is the Product
+Mapper.Map(productDto).ToANew<Product>(cfg => cfg
+    .Map(companyNameFactory)  // Map the factory function result
+    .To(p => p.CompanyName)); // p is the Product
 ```
+
+### Making Data Sources Conditional:
 
 Any of these methods can be configured to be conditional:
 
