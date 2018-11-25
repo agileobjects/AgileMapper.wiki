@@ -121,6 +121,7 @@ If you use the mapper-level `AutoReverseConfiguredDataSources()` to set the defa
 // Set the default behaviour:
 Mapper.WhenMapping.AutoReverseConfiguredDataSources();
 
+// Opt out for ProductDto -> Product:
 Mapper.WhenMapping
     .From<Product>().To<ProductDto>()
     .DoNotAutoReverseConfiguredDataSources();
