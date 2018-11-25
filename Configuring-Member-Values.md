@@ -86,6 +86,55 @@ Mapper.Map(productDto).ToANew<Product>(cfg => cfg
     .To(p => p.CompanyName);            // p is the Product
 ```
 
+### Auto-Reversing Configured Data Sources
+
+By default, configured data sources only apply in the direction configured - configuring `ProductDto.Spec` -> `Product.Specification` doesn't make `Product.Specification` map to `ProductDto.Spec` if the reverse mapping is performed.
+
+To make every source- to target-member pairing you configure apply to mappings in either direction, use:
+
+```C#
+Mapper.WhenMapping.AutoReverseConfiguredDataSources();
+```
+
+To make every source- to target-member pairing you configure for a particular pair of Types apply to mappings in either direction, use:
+
+```C#
+Mapper.WhenMapping
+    .From<Product>().To<ProductDto>()
+    .AutoReverseConfiguredDataSources();
+```
+
+To make a source- to target-member pairing you configure apply to mappings in either direction, use:
+
+```C#
+Mapper.WhenMapping
+    .From<Product>().To<ProductDto>()
+    .Map(p => p.Specification, dto => dtp.Spec)
+    .AndViceVersa();
+```
+
+#### Opting Out
+
+If you use the mapper-level `AutoReverseConfiguredDataSources()` to set the default behaviour, source- to target-member pairings you configure for a particular pair of Types can opt out using:
+
+```C#
+// Set the default behaviour:
+Mapper.WhenMapping.AutoReverseConfiguredDataSources();
+
+Mapper.WhenMapping
+    .From<Product>().To<ProductDto>()
+    .DoNotAutoReverseConfiguredDataSources();
+```
+
+...and individual source- to target-member pairings can opt out with:
+
+```C#
+Mapper.WhenMapping
+    .From<Product>().To<ProductDto>()
+    .Map(p => p.Specification, dto => dtp.Spec)
+    .ButNotViceVersa();
+```
+
 ### Mapping Data Sources to the Root Target
 
 To map a data source to the root target object, use, *e.g*:
